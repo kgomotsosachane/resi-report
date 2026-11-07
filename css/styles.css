@@ -7,10 +7,10 @@
 }
 
 body {
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    line-height: 1.6;
-    background: #f8fafc;
-    color: #475569;
+    font-family: var(--font-main);
+    line-height: var(--line-height-base);
+    background: var(--color-page);
+    color: var(--color-text);
     flex-direction: column;
 }
 
@@ -40,26 +40,26 @@ main {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1rem;
+    gap: var(--space-2) var(--space-4);
     min-height: 3.75rem;
-    padding: 0.5rem 1.25rem;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    padding: var(--space-2) var(--padding-page);
+    background: var(--color-card);
+    border-bottom: var(--border);
 }
 
 .logo img {
-    height: 30px;
-    width: 150px;
+    height: 1.875rem;
+    width: 9.375rem;
 }
 
 .nav-links li {
     display: inline;
-    margin-right: 15px;
+    margin-right: 0.9375rem;
     list-style: none;
 }
 
 .nav-links a {
-    margin: 0 10px;
+    margin: 0 0.625rem;
     text-decoration: none;
 }
 
@@ -67,23 +67,23 @@ main {
     width: 100%;
     display: flex;
     justify-content: center;
-    gap: 1rem;
+    gap: var(--space-4);
     list-style: none;
 }
 
 .nav-links a {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #0f172a;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
 }
 
 .nav-links a:hover {
-    color: #2563eb;
+    color: var(--color-brand);
 }
 
 .nav-btns {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--space-2);
 }
 
 .btn-login,
@@ -91,31 +91,217 @@ main {
     display: inline-flex;
     align-items: center;
     min-height: 2.5rem;
-    padding: 0 1rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    padding: var(--padding-control);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     text-decoration: none;
-    transition: background 0.15s ease;
+    transition: background var(--transition);
 }
 
 .btn-login {
-    background: #ffffff;
-    color: #0f172a;
+    background: var(--color-card);
+    color: var(--color-ink);
 }
 
 .btn-login:hover {
-    background: #f8fafc;
+    background: var(--color-page);
 }
 
 .btn-register {
-    background: #2563eb;
-    border-color: #2563eb;
-    color: #ffffff;
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-white);
 }
 
 .btn-register:hover {
-    background: #1d4ed8;
+    background: var(--color-brand-dark);
 }
 
+
+.card {
+    background: var(--color-card);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--padding-card);
+}
+
+.card h3 {
+    font-size: var(--font-size-md);
+    margin-bottom: var(--space-2);
+}
+
+.card ul {
+    padding-left: var(--space-5);
+}
+
+.card li {
+    margin-top: var(--space-1);
+}
+
+.mock {
+    background: var(--color-card);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--padding-card);
+}
+
+.mock-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.mock-top h3 {
+    text-align: left;
+    font-size: var(--font-size-md);
+    margin-bottom: var(--space-2);
+}
+
+.badge {
+    background-color: var(--color-brand);
+    color: var(--color-white);
+    font-size: var(--font-size-xs);
+    padding: 0.45rem;
+    border-radius: var(--radius-xl);
+}
+
+.steps-bar {
+    display: flex;
+    gap: 0.375rem;
+    margin-top: var(--space-4);
+}
+
+.steps-bar span {
+    flex: 1;
+    height: 0.375rem;
+    border-radius: 0.1875rem;
+    background: var(--color-line);
+}
+
+.steps-bar span.done {
+    background: var(--color-brand);
+}
+
+.steps-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    font-size: var(--font-size-xs);
+    color: var(--color-muted);
+}
+
+.mock-update {
+    margin-top: 0.875rem;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-page);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+}
+
+
+#home {
+    background-color: var(--color-brand-deep);
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.78)),
+        url('../images/residence.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-top: 3.5rem;
+    min-height: 80vh;
+}
+
+.hero-content {
+    max-width: 65rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2rem;
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+}
+
+.hero-text h2 {
+    color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    font-size: clamp(2rem, 6vw, var(--font-size-3xl));
+    font-weight: var(--font-weight-black);
+    max-width: 31.25rem;
+}
+
+.hero-text p {
+    color: var(--color-on-dark);
+    margin-top: var(--space-3);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    max-width: 46ch;
+}
+
+.how-it-work {
+    max-width: 65rem;
+    margin: 0 auto;
+    padding: 0 var(--padding-page) var(--space-7);
+    display: grid;
+    gap: var(--space-4);
+}
+
+/* ===== Larger screens ===== */
+@media (min-width: 48rem) {
+    .hero {
+        padding: var(--space-9) 0 var(--space-8);
+    }
+
+    .hero h1 {
+        font-size: 2.75rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .filters {
+        grid-template-columns: 12.5rem 12.5rem 1fr;
+    }
+
+    .detail {
+        grid-template-columns: 1.4fr 1fr;
+    }
+}
+
+@media (min-width: 48rem) {
+    .nav-links {
+        order: 0;
+        width: auto;
+    }
+
+    .hero-content {
+        padding: var(--space-9) var(--padding-page) var(--space-8);
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .hero-text h1 {
+        font-size: 2.75rem;
+    }
+
+    .how-it-work,
+    .problem-hero {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
