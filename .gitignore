@@ -1,0 +1,4 @@
+database/schema.sql
+images/
+storage/logs/*
+config/database.php
