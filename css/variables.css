@@ -1,0 +1,127 @@
+:root {
+
+  /* ---------- Brand blues ---------- */
+  --color-brand: #2563eb;          
+  --color-brand-dark: #1d4ed8;     
+  --color-brand-deep: #1e3a8a;     
+  --color-brand-soft: #dbeafe;     
+  --color-brand-text: #1e40af;     
+  --color-brand-light: #93c5fd;    
+  --color-accent: #0c57a1;         
+  --color-accent-soft: #579deeb0;  
+
+  /* ---------- Neutrals: text ---------- */
+  --color-ink: #0f172a;            /* headings, strong text */
+  --color-text: #475569;           /* body text */
+  --color-muted: #64748b;          /* captions, hints */
+  --color-subtle: #94a3b8;         /* footer text*/
+  --color-on-dark: #cbd5e1;        /* body text on navy */
+  --color-white: #ffffff;
+
+  /* ---------- Neutrals: surfaces and lines ---------- */
+  --color-page: #f8fafc;           /* page background */
+  --color-card: #ffffff;           /* cards */
+  --color-surface: #f1f5f9;        /* value cards, table headers */
+  --color-line: #e2e8f0;           /* borders, dividers */
+  --color-navy: #0f172a;           /* dark sections (problem, features card, footer) */
+  --color-navy-deep: #0b1220;      /* footer bottom strip */
+  --color-navy-line: #1e293b;      /* dividers on navy */
+
+  /* ---------- Issue status (text + background) ---------- */
+  --color-open: #92400e;
+  --color-open-bg: #fef3c7;
+  --color-assigned: #6b21a8;
+  --color-assigned-bg: #f3e8ff;
+  --color-progress: #1e40af;
+  --color-progress-bg: #dbeafe;
+  --color-resolved: #166534;
+  --color-resolved-bg: #dcfce7;
+
+  /* ---------- Priority and feedback ---------- */
+  --color-urgent: #b91c1c;
+  --color-urgent-bg: #fee2e2;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+
+  /* ---------- Gradients ---------- */
+  --gradient-cta: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+
+  /* ---------- Fonts ---------- */
+  --font-main: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --font-size-xs: 0.75rem;      /* 12px  badges, step labels */
+  --font-size-sm: 0.875rem;     /* 14px  nav links, small text */
+  --font-size-base: 1rem;       /* 16px  body */
+  --font-size-md: 1.125rem;     /* 18px  card titles, lead text */
+  --font-size-lg: 1.25rem;      /* 20px  mission line, CTA lead */
+  --font-size-xl: 1.5rem;       /* 24px  sub-headings */
+  --font-size-2xl: 2.5rem;      /* 40px  section headings */
+  --font-size-3xl: 3.2rem;      /* 51px  hero headline */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  --line-height-tight: 1.15;    
+  --line-height-base: 1.6;      
+  --line-height-loose: 1.7;     
+
+  /* ---------- Spacing scale ---------- */
+  --space-1: 0.25rem;   /*  4px */
+  --space-2: 0.5rem;    /*  8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-9: 5rem;      /* 80px */
+  --space-10: 6rem;     /* 96px */
+
+  /* ---------- Padding ---------- */
+  --padding-page: 1.25rem;                 /* left and right page edge */
+  --padding-section: 5rem;                 /* top and bottom of sections */
+  --padding-card: 1.5rem;
+  --padding-card-lg: 2rem;
+  --padding-control: 0 1rem;               
+  --padding-button: 0 2.125rem;            
+  --padding-input: 0.625rem 0.875rem;
+  --padding-label: 0.25rem 0.875rem;       
+
+  /* ---------- Margin ---------- */
+  --margin-heading: 1rem;                
+  --margin-block: 1.5rem;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  --border: 1px solid var(--color-line);
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 4px 16px rgba(15, 23, 42, 0.12);
+
+  /* ---------- Motion ---------- */
+  --transition: 0.15s ease;
+
+  /* Forms */
+  --color-border-strong: #cbd5e1;   /* input borders */
+  --color-focus: #3385e4;           /* focus outline */
+  --color-placeholder: #94a3b8;
+
+  /* Alerts */
+  --alert-success-bg: var(--color-resolved-bg);
+  --alert-success-text: var(--color-resolved);
+  --alert-error-bg: var(--color-urgent-bg);
+  --alert-error-text: var(--color-urgent);
+
+}
