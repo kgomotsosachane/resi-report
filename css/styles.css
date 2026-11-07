@@ -1,0 +1,121 @@
+@import url('variables.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    background: #f8fafc;
+    color: #475569;
+    flex-direction: column;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+
+main {
+    flex: 1;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    min-height: 3.75rem;
+    padding: 0.5rem 1.25rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.logo img {
+    height: 30px;
+    width: 150px;
+}
+
+.nav-links li {
+    display: inline;
+    margin-right: 15px;
+    list-style: none;
+}
+
+.nav-links a {
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.nav-links {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.nav-links a:hover {
+    color: #2563eb;
+}
+
+.nav-btns {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-login,
+.btn-register {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.btn-login {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.btn-login:hover {
+    background: #f8fafc;
+}
+
+.btn-register {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-register:hover {
+    background: #1d4ed8;
+}
+
