@@ -37,6 +37,60 @@
 
     <main>
         <section id="home">
+
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Student Residence Maintenance</h2>
+                    <p>Track every maintenance issue from report to repair.</p>
+                </div>
+
+                <div class="mock">
+
+                    <div class="mock-top">
+                        <div>
+                            <h3>Leaking tap</h3>
+                            <div class="meta">Block M Kitchen &middot; Plumbing &middot; 1 day ago</div>
+                        </div>
+                        <span class="badge badge-progress">In progress</span>
+                    </div>
+
+                    <div class="steps-bar">
+                        <span class="done"></span>
+                        <span class="done"></span>
+                        <span class="done"></span>
+                        <span></span>
+                    </div>
+
+                    <div class="steps-labels">
+                        <span>Open</span>
+                        <span>Assigned</span>
+                        <span>In progress</span>
+                        <span>Resolved</span>
+                    </div>
+
+                    <p class="mock-update">Update: a plumber is booked for tomorrow morning.</p>
+
+                </div>
+
+            </div>
+
+            <div class="how-it-work">
+
+                <div class="card">
+                    <h3>1. Report</h3>
+                    <p>Describe the problem and add a photo.</p>
+                </div>
+
+                <div class="card">
+                    <h3>2. Track</h3>
+                    <p>Monitor the status change from Open to Resolved.</p>
+                </div>
+
+                <div class="card">
+                    <h3>3. Resolve</h3>
+                    <p>Confirm the fix. Every update is kept.</p>
+                </div>
+            </div>
         </section>
 
         <section id="problem" class="section problem">
