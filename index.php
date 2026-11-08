@@ -95,7 +95,7 @@
 
         <section id="solution" class="section solution">
 
-            <h4 >WHAT RESIREPORT DOES</h4>
+            <h4>WHAT RESIREPORT DOES</h4>
             <h2> One place for every repair request.</h2>
             <p>Instead of a group chat, residents and landlords share one clear system, from the first report to the final fix.</p>
 
@@ -225,6 +225,25 @@
         </section>
 
         <section id="about" class="about">
+            <div class="about-container">
+
+                <img src="images/issues.png" width="780" height="1352"
+                    alt="Example dark-mode group chat where repair requests are reported and go unanswered"
+                    loading="lazy">
+
+                <div class="about-text">
+                    <span class="about-label">ABOUT US</span>
+                    <h2>We make sure every repair <br> request gets seen.</h2>
+
+                    <p>We believe asking for a repair should be simple, and knowing it has been heard should never be a guess. Where you live shapes how you sleep, study and feel, and the things that break there deserve a real answer.</p>
+                    <br>
+                    <p>ResiReport was built to change that. We give residents a clear way to report a problem, and landlords a clear view of everything that needs attention, so neither side has to guess.</p>
+                    <br>
+                    <p>Every request on ResiReport has a status, an owner and a record, from the first report to the final repair. That means problems are seen early, handled properly and never forgotten.</p>
+                    <br>
+                    <p class="about-mission">Our mission: a home that works, for everyone who lives in it.</p>
+                </div>
+            </div>
         </section>
 
         <section id="contact">
