@@ -461,3 +461,55 @@ main {
     font-weight: var(--font-weight-semibold);
     margin-bottom: var(--space-2);
 }
+
+/* about ResiReport */
+
+#about {
+    min-height: 80vh;
+    scroll-margin-top: 60px;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    gap: 10rem;
+}
+
+.about-container img {
+    height: 700px;
+    width: 400px;
+    border-radius: 10px;
+}
+
+.about-text h4 {
+    font-size: var(--font-size-sm);
+}
+
+.about-text p {
+    font-size: var(--font-size-lg);
+    max-width: 750px;
+    line-height: 1.6;
+}
+
+.about-text .about-label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+    background-color: var(--color-accent-soft);
+    color: #0f1b90;
+    padding: 0.25rem;
+    letter-spacing: 0.1em;
+    border-radius: 20px;
+}
+
+.about-text h2 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-2);
+}
+
+.about-text .about-mission {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
