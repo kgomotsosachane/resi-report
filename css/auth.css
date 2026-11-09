@@ -154,7 +154,7 @@ fieldset.field {
     outline-offset: 2px;
 }
 
-/* ----- Residence & room row ----- */
+/* ----- Residence + room row ----- */
 
 .field-row {
     display: grid;
