@@ -377,8 +377,8 @@ main {
 
 
 #features {
-    min-height: 90vh;
-    scroll-margin-top: 80px;
+    min-height: 100vh;
+    scroll-margin-top: 90px;
     margin-top: var(--space-6);
 }
 
@@ -465,7 +465,7 @@ main {
 /* about ResiReport */
 
 #about {
-    min-height: 90vh;
+    min-height: 100vh;
     scroll-margin-top: 100px;
 }
 
@@ -510,182 +510,6 @@ main {
 .about-text .about-mission {
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-bold);
-}
-
-/* contact us section */
-
-#contact {
-    min-height: 90vh;
-    scroll-margin-top: 100px;
-}
-
-.contact-hero {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: var(--font-size-2xl);
-    gap: 15rem;
-}
-
-.contact-header {
-    font-size: var(--font-size-2xl);
-    font-weight: var(--font-weight-black);
-    text-align: center;
-    margin-top: var(--space-6);
-}
-
-.contact-header span {
-    color: var(--color-accent);
-}
-
-.get-in-touch h3 {
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-bold);
-    margin-bottom: var(--space-1);
-}
-
-.get-in-touch p {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-bold);
-    max-width: 400px;
-    margin-bottom: var(--space-6);
-}
-
-.contact-menu li {
-    display: flex;
-    gap: 30px;
-    margin-bottom: var(--space-4);
-}
-
-.contact-menu li i {
-    font-size: var(--font-size-xl);
-    color: var(--color-white);
-    background-color: var(--color-accent);
-    text-align: center;
-    padding: var(--space-3);
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
-}
-
-.contact-menu li a {
-    color: #475569;
-    text-decoration: none;
-}
-
-
-.contact-menu span h3 {
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-w);
-    margin-bottom: var(--space-1);
-}
-
-.contact-menu span p {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
-    margin-bottom: var(--space-2);
-}
-
-.connect {
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-}
-
-.socials {
-    display: flex;
-    gap: var(--space-5);
-    margin-top: var(--space-4);
-}
-
-.socials a i {
-    font-size: var(--font-size-2xl);
-    color: var(--color-accent);
-
-}
-
-form {
-    padding: var(--space-6);
-    width: 600px;
-    background-color: var(--color-accent);
-    border-radius: 10px;
-}
-
-.contact-card .field label {
-    color: var(--color-brand-soft);
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-}
-
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-}
-
-.field label {
-    font-size: var(--font-size-base);
-    font-weight: 600;
-}
-
-.field .input {
-    width: 100%;
-}
-
-.contact-form label {
-    display: block;
-    margin-bottom: 0.125rem;
-    color: #ffffff;
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
-}
-
-.contact-form input,
-.contact-form textarea,
-.contact-form select {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.625rem 0.875rem;
-    border: 1px solid transparent;
-    border-radius: 0.5rem;
-    background: #ffffff;
-    color: var(--color-navy-deep);
-    font: inherit;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus,
-.contact-form select:focus {
-    outline: 0.1875rem solid #3385e4;
-    border-color: var(--color-line);
-}
-
-.contact-form button {
-    min-height: 3rem;
-    padding: 0 var(--space-5);
-    width: 100%;
-    border: 0;
-    border-radius: 0.5rem;
-    background: #ffffff;
-    color: var(--color-accent);
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-bold);
-    cursor: pointer;
-    transition: background 0.15s;
-}
-
-.contact-form button:hover {
-    background: #446da3;
-    color: var(--color-white);
-    transition: 0.8s ease;
-}
-
-.contact-form textarea {
-    min-height: 10rem;
-    resize: vertical;
 }
 
 /* Call to action */
