@@ -1,3 +1,7 @@
+<?php
+
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ResiReport</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
@@ -16,10 +21,10 @@
         <nav class="navbar">
 
             <a href="index.php" class="logo">
-                <img src="images/logo.jpg" alt="logo">
+                <img src="images/logo.jpg" alt="ResiReport">
             </a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.php">Home</a></li>
                 <li><a href="index.php#features">Features</a></li>
                 <li><a href="index.php#about">About Us</a></li>
@@ -27,9 +32,13 @@
             </ul>
 
             <span class="nav-btns">
-                <a href="frontend/login.php" class="btn-login">Login</a>
-                <a href="frontend/register.php" class="btn-register">Register</a>
+                <a href="frontend/auth/login.php" class="btn-login">Login</a>
+                <a href="frontend/auth/register.php" class="btn-register">Register</a>
             </span>
+
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
 
         </nav>
 
@@ -227,7 +236,7 @@
         <section id="about" class="about">
             <div class="about-container">
 
-                <img src="images/issues.png" width="780" height="1352"
+                <img src="images/issues.png" width="400" height="700"
                     alt="Example dark-mode group chat where repair requests are reported and go unanswered"
                     loading="lazy">
 
@@ -247,17 +256,166 @@
         </section>
 
         <section id="contact">
+            <h1 class="contact-header">CONTACT <span>US</span></h1>
+
+            <div class="contact-hero">
+
+                <div class="get-in-touch">
+                    <h3>GET IN TOUCH</h3>
+                    <p>Have a query? Get in touch with us for help.</p>
+
+                    <ul class="contact-menu">
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>
+                                <h3>Phone Number</h3>
+                                <p>+27 69 923 7654</p>
+                            </span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>
+                                <h3>Email Address</h3>
+                                <p><a href="">resireport@gmail.com</a></p>
+                            </span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>
+                                <h3>Location</h3>
+                                <p>12 Hugo Naude Street, Vanderbijlpark S.E.7</p>
+                            </span>
+                        </li>
+
+                    </ul>
+
+                    <h3 class="connect">CONNECT WITH US</h3>
+                    <div class="socials">
+                        <a href=""><i class="fa-brands fa-square-facebook"></i></a>
+                        <a href=""><i class="fa-brands fa-instagram"></i></a>
+                        <a href=""><i class="fa-brands fa-square-x-twitter"></i></a>
+                        <a href=""><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+
+                <form action="" method="post" class="contact-form" novalidate>
+
+                    <div class="contact-card">
+                        <h3 style="text-align: center; color: #ffff; font-size: 1.875rem; font-weight: 700; margin-bottom: 1.2rem;">Send us a message</h3>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="name">Name</label>
+                                <input class="input" type="text" name="name" id="name" autocomplete="name" maxlength="100" required>
+                            </div>
+
+
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input class="input" type="email" name="email" id="email" autocomplete="email" maxlength="150" required>
+                            </div>
+                        </div>
+
+                        <br>
+
+                        <div class="field">
+                            <label for="email">Subject</label>
+                            <input type="text" name="subject" id="subject" maxlength="150" required>
+                        </div>
+
+                        <br>
+
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <textarea class="input" name="message" id="message" rows="6" maxlength="1000" required></textarea>
+                        </div>
+
+                        <br>
+
+                        <button type="submit" class="btn">Send Message <i class="fa-regular fa-paper-plane"></i></button>
+
+                    </div>
+
+                </form>
+
+
+            </div>
+
         </section>
 
         <section id="join-us" class="cta">
+
+            <h2>Ready to try ResiReport?</h2>
+            <p class="cta-lead">Create a free account in under a minute.</p>
+
+
+            <div class="cta-buttons">
+                <a href="frontend/auth/register.php" class="cta-btn cta-btn-primary">Register now</a>
+                <a href="frontend/auth/login.php" class="cta-btn cta-btn-outline">Login</a>
+            </div>
+
+            <p class="cta-note">Free to use. No installation. Works on your phone.</p>
+
+            </div>
         </section>
 
     </main>
 
     <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <a href="index.php" class="footer-logo">
+                        <img src="images/logo-footer.png" alt="" width="150" height="30">
+                    </a>
+                    <p>A web-based reporting and tracking system that helps student residents and landlords log, assign and resolve maintenance issues.</p>
+                </div>
+
+                <nav class="footer-col" aria-label="Quick navigation">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="index.php">Home</a></li>
+                        <li><a href="index.php#features">Features</a></li>
+                        <li><a href="index.php#about">About</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Quick navigation">
+                    <h3>ACCOUNT</h3>
+                    <ul>
+                        <li><a href="frontend/auth/login.php">Login</a></li>
+                        <li><a href="frontend/auth/register.php">Register</a></li>
+                        <li><a href="index.php#about">Admin</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-label="Support">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="index.php#contact">Contact Us</a></li>
+
+                    </ul>
+                </nav>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <span>&copy; 2026 ResiReport. All rights reserved.</span>
+                <span>Built by student for residents.</span>
+            </div>
+        </div>
     </footer>
 
-
+    <script src="js/nav.js"></script>
 </body>
 
 </html>
