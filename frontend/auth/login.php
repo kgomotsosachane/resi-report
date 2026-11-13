@@ -48,7 +48,7 @@ $notice = match ($_GET['registered'] ?? '') {
         <p class="auth-sub">Log in to report or track maintenance issues.</p>
 
         <div class="auth-card">
-            <form class="auth-form" action="../../backend/login-process.php" method="post">
+            <form class="auth-form" action="../../backend/login-process.php" method="post" novalidate>
                 <?= csrfField() ?>
 
                 <?php if ($error): ?>
@@ -71,20 +71,20 @@ $notice = match ($_GET['registered'] ?? '') {
 
                 <div class="field">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <input type="email" id="email" name="email" autocomplete="email">
                 </div>
 
                 <div class="field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                    <input type="password" id="password" name="password" autocomplete="current-password">
                 </div>
 
                 <button type="submit" name="login_submit" class="auth-btn">Log in</button>
             </form>
+            <p class="auth-switch">New here? <a href="register-resident.php">Register as a resident</a></p>
+            <p class="auth-switch">Own a residence? <a href="register-landlord.php">Register as a landlord</a></p>
         </div>
 
-        <p class="auth-switch">New here? <a href="register-resident.php">Register as a resident</a></p>
-        <p class="auth-switch">Own a residence? <a href="register-landlord.php">Register as a landlord</a></p>
     </main>
 </body>
 
