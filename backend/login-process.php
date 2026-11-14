@@ -1,73 +1,51 @@
-
 <?php
-
 require_once __DIR__ . '/../includes/functions.php';
 
 $page = '../frontend/auth/login.php';
-
-function back(string $code): void
-{
-    global $page;
-
-    header("Location: $page?error=$code");
-    exit;
-}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: $page");
     exit;
 }
 
-if (!isset($_POST['login_submit'])) {
-    back('invalid');
+$as = ($_POST['role'] ?? '') === 'landlord' ? 'landlord' : 'resident';
+
+function back(string $code, string $as): void
+{
+    global $page;
+    header("Location: $page?error=$code&role=$as");
+    exit;
 }
 
-if (!verifyCsrf()) {
-    back('csrf');
-}
-
-$email = strtolower(trim($_POST['email'] ?? ''));
-$password = $_POST['password'] ?? '';
-
-if ($email === '' || $password === '') {
-    back('empty');
-}
-
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    back('invalid');
-}
-
-try {
-
-    $result = loginUser($email, $password);
-
-    if (!$result['success']) {
-        back('invalid');
+if (isset($_POST['login_submit'])) {
+    if (!verifyCsrf()) {
+        back('csrf', $as);
     }
 
-    switch ($result['role']) {
+    $email    = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-        case 'resident':
-            header('Location: ../frontend/residents/issues.php');
-            exit;
-
-        case 'student_rep':
-            header('Location: ../frontend/representatives/dashboard.php');
-            exit;
-
-        case 'admin':
-            header('Location: ../frontend/admin/dashboard.php');
-            exit;
-
-        default:
-            logoutUser();
-            header('Location: ../frontend/auth/login.php?error=invalid');
-            exit;
+    if ($email === '' || $password === '') {
+        back('empty', $as);
     }
-    
-} catch (Throwable $e) {
 
-    error_log($e->getMessage());
+    if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $result = loginUser($email, $password, $as);
 
-    back('invalid');
+        if ($result['success']) {
+            $dest = $result['role'] === 'resident'
+                ? '../frontend/residents/issues.php'
+                : '../frontend/landlord/dashboard.php';
+
+            header("Location: $dest");
+            exit;
+        }
+
+        back($result['error'] ?? 'invalid', $as);
+    }
+
+    back('invalid', $as);
 }
+
+header("Location: $page");
+exit;
