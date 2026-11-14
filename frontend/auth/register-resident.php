@@ -1,18 +1,13 @@
 <?php
 require_once __DIR__ . '/../../includes/functions.php';
 
-$user = currentUser();
-if ($user) {
-    header('Location: ' . ($user['role'] === 'resident' ? '../residents/issues.php' : '../admin.php/dashboard.php'));
-    exit;
-}
-
 $messages = [
-    'empty'     => 'Fill in your name, email, password, residence and room.',
+    'empty'     => 'All fields are required.',
     'name'      => 'Your name is too long (100 characters max).',
     'email'     => 'Enter a valid email address.',
     'password'  => 'Your password must be at least 8 characters.',
     'residence' => 'Choose your residence.',
+    'room'      => 'Enter a room number.',
     'exists'    => 'An account with this email already exists. Try logging in.',
     'csrf'      => 'Your session expired. Please try again.',
     'server'    => 'Something went wrong on our side. Please try again.',
@@ -32,9 +27,7 @@ $residences = fetchResidences();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create your account</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../../css/auth.css">
 </head>
 
@@ -47,10 +40,10 @@ $residences = fetchResidences();
 
     <main class="auth-main">
         <h1>Create your account</h1>
-        <p class="auth-sub">Join ResiReport to report and track maintenance issues.</p>
+        <p class="auth-sub">Create an account to report or track maintenance issues.</p>
 
         <div class="auth-card">
-            <form class="auth-form" action="../../backend/register-resident-process.php" method="post">
+            <form class="auth-form" action="../../backend/register-resident-process.php" method="post" novalidate>
                 <?= csrfField() ?>
 
                 <?php if ($error): ?>
@@ -60,25 +53,27 @@ $residences = fetchResidences();
                 <div class="field">
                     <label for="fullname">Full name</label>
                     <input type="text" id="fullname" name="fullname" autocomplete="name" maxlength="100"
-                        value="<?= e($old['fullname'] ?? '') ?>" required>
+                        value="<?= e($old['fullname'] ?? '') ?>">
                 </div>
 
                 <div class="field">
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email" autocomplete="email"
-                        value="<?= e($old['email'] ?? '') ?>" required>
+                        value="<?= e($old['email'] ?? '') ?>">
                 </div>
 
                 <div class="field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
-                    <p class="field-hint">At least 8 characters.</p>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" autocomplete="current-password">
+                        <button type="button" onclick="togglePassword()"><i class="fa-solid fa-eye"></i></button>
+                    </div>
                 </div>
 
                 <div class="field-row">
                     <div class="field">
                         <label for="residence">Residence</label>
-                        <select id="residence" name="residence" required>
+                        <select id="residence" name="residence">
                             <?php if (empty($residences)): ?>
                                 <option value="" disabled selected>No residences yet</option>
                             <?php else: ?>
@@ -95,7 +90,7 @@ $residences = fetchResidences();
                     <div class="field">
                         <label for="room">Room</label>
                         <input type="text" id="room" name="room" maxlength="10" inputmode="numeric"
-                            value="<?= e($old['room'] ?? '') ?>" required>
+                            value="<?= e($old['room'] ?? '') ?>">
                     </div>
                 </div>
 
@@ -106,10 +101,20 @@ $residences = fetchResidences();
                 <input type="hidden" name="role" value="resident">
                 <button type="submit" name="register_submit" class="auth-btn">Create account</button>
             </form>
+            <p class="auth-switch">Already have an account? <a href="login.php">Log in</a></p>
         </div>
-
-        <p class="auth-switch">Already have an account? <a href="login.php">Log in</a></p>
     </main>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+            } else {
+                passwordInput.type = "password";
+            }
+        }
+    </script>
 </body>
 
 </html>

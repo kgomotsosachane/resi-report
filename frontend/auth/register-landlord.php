@@ -1,11 +1,7 @@
 <?php
 require_once __DIR__ . '/../../includes/functions.php';
 
-$user = currentUser();
-if ($user) {
-    header('Location: ' . ($user['role'] === 'resident' ? '../residents/issues.php' : '../admin.php/dashboard.php'));
-    exit;
-}
+
 
 $messages = [
     'empty'    => 'Fill in all the required fields.',
@@ -37,9 +33,7 @@ unset($_SESSION['old']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Join as a landlord</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../../css/auth.css">
 </head>
 
@@ -70,7 +64,7 @@ unset($_SESSION['old']);
                     <p class="steps-label" id="steps-label">Step 1 of 2 · Your details</p>
                 </div>
 
-                <form class="auth-form" id="landlord-form" action="../../backend/register-landlord-process.php" method="post">
+                <form class="auth-form" id="landlord-form" action="../../backend/register-landlord-process.php" method="post" novalidate>
                     <?= csrfField() ?>
 
                     <?php if ($error): ?>
@@ -85,25 +79,27 @@ unset($_SESSION['old']);
                                 <div class="field">
                                     <label for="fullname">Full name</label>
                                     <input type="text" id="fullname" name="fullname" autocomplete="name" maxlength="100"
-                                        value="<?= e($old['fullname'] ?? '') ?>" required>
+                                        value="<?= e($old['fullname'] ?? '') ?>">
                                 </div>
 
                                 <div class="field">
                                     <label for="email">Email</label>
                                     <input type="email" id="email" name="email" autocomplete="email"
-                                        value="<?= e($old['email'] ?? '') ?>" required>
+                                        value="<?= e($old['email'] ?? '') ?>">
                                 </div>
 
                                 <div class="field">
                                     <label for="phone">Phone number</label>
                                     <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="20" inputmode="tel"
-                                        value="<?= e($old['phone'] ?? '') ?>" required>
+                                        value="<?= e($old['phone'] ?? '') ?>">
                                 </div>
 
                                 <div class="field">
                                     <label for="password">Password</label>
-                                    <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
-                                    <p class="field-hint">At least 8 characters.</p>
+                                    <div class="input-wrapper">
+                                        <input type="password" id="password" name="password" autocomplete="current-password">
+                                        <button type="button" onclick="togglePassword()"><i class="fa-solid fa-eye"></i></button>
+                                    </div>
                                 </div>
                             </div>
 
@@ -116,30 +112,30 @@ unset($_SESSION['old']);
                                 <div class="field">
                                     <label for="property_name">Residence name</label>
                                     <input type="text" id="property_name" name="property_name" maxlength="100"
-                                        value="<?= e($old['property_name'] ?? '') ?>" required>
+                                        value="<?= e($old['property_name'] ?? '') ?>">
                                 </div>
 
                                 <div class="field">
                                     <label for="address">Street address</label>
                                     <input type="text" id="address" name="address" autocomplete="street-address" maxlength="255"
-                                        value="<?= e($old['address'] ?? '') ?>" required>
+                                        value="<?= e($old['address'] ?? '') ?>">
                                 </div>
 
                                 <div class="field">
                                     <label for="city">City / town</label>
                                     <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="100"
-                                        value="<?= e($old['city'] ?? '') ?>" required>
+                                        value="<?= e($old['city'] ?? '') ?>">
                                 </div>
 
                                 <div class="field">
                                     <label for="total_rooms">Number of rooms</label>
                                     <input type="number" id="total_rooms" name="total_rooms" min="1" max="2000" inputmode="numeric"
-                                        value="<?= e($old['total_rooms'] ?? '') ?>" required>
+                                        value="<?= e($old['total_rooms'] ?? '') ?>">
                                 </div>
                             </div>
 
                             <div class="check-row">
-                                <input type="checkbox" id="terms" name="terms" value="1" required>
+                                <input type="checkbox" id="terms" name="terms" value="1">
                                 <label for="terms">I confirm I own or am authorised to manage this residence.</label>
                             </div>
 
@@ -148,19 +144,28 @@ unset($_SESSION['old']);
                                 <button type="submit" name="landlord_submit" class="auth-btn">Create landlord account</button>
                             </div>
                         </div>
-
+                    </div>
+                    <div class="auth-links">
+                        <p class="auth-switch">Already have an account? <a href="login.php">Log in</a></p>
+                        <p class="auth-switch">Staying in a residence? <a href="register-resident.php">Register as a resident</a></p>
                     </div>
                 </form>
             </div>
         </div>
-        
-        <div class="auth-links">
-            <p class="auth-switch">Already have an account? <a href="login.php">Log in</a></p>
-            <p class="auth-switch">Staying in a residence? <a href="register-resident.php">Register as a resident</a></p>
-        </div>
+
+
     </main>
 
     <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+            } else {
+                passwordInput.type = "password";
+            }
+        }
+
         document.documentElement.classList.add('js');
 
         const form = document.getElementById('landlord-form');
@@ -182,13 +187,19 @@ unset($_SESSION['old']);
                 if (!field.reportValidity()) return;
             }
             show(current + 1);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         }
 
         document.getElementById('next-btn').addEventListener('click', next);
         document.getElementById('back-btn').addEventListener('click', () => {
             show(current - 1);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
         form.addEventListener('keydown', e => {
             if (e.key === 'Enter' && current === 0 && e.target.tagName === 'INPUT') {

@@ -1,18 +1,11 @@
 <?php
 require_once __DIR__ . '/../../includes/functions.php';
 
-$user = currentUser();
-if ($user) {
-    header('Location: ' . ($user['role'] === 'resident' ? '../residents/issues.php' : '../admin.php/dashboard.php'));
-    exit;
-}
-
 $messages = [
     'empty'   => 'Enter your email and password.',
     'invalid' => 'Incorrect email or password.',
     'csrf'    => 'Your session expired. Please try again.',
-    'is_landlord' => 'That email belongs to a landlord account. Choose Landlord to log in.',
-    'is_resident' => 'That email belongs to a resident account. Choose Resident to log in.',
+    'email' => 'Email registered.',
 ];
 
 $selectedRole = ($_GET['role'] ?? '') === 'landlord' ? 'landlord' : 'resident';
@@ -30,9 +23,7 @@ $notice = match ($_GET['registered'] ?? '') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Log in</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../../css/auth.css">
 </head>
 
@@ -76,7 +67,10 @@ $notice = match ($_GET['registered'] ?? '') {
 
                 <div class="field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password">
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" autocomplete="current-password">
+                        <button type="button" onclick="togglePassword()"><i class="fa-solid fa-eye"></i></button>
+                    </div>
                 </div>
 
                 <button type="submit" name="login_submit" class="auth-btn">Log in</button>
@@ -86,6 +80,18 @@ $notice = match ($_GET['registered'] ?? '') {
         </div>
 
     </main>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById("password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+            } else {
+                passwordInput.type = "password";
+            }
+        }
+    </script>
+
 </body>
 
 </html>
