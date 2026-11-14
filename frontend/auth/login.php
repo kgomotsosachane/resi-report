@@ -73,6 +73,17 @@ $notice = match ($_GET['registered'] ?? '') {
                     </div>
                 </div>
 
+                <div class="forgot-password">
+                    <span>
+                        <input type="checkbox" name="remember-me" id="remember-me">
+                        <strong>Remember me</strong>
+                    </span>
+                    <a href="../auth/forgot-password.php">
+                        forgot password?
+                    </a>
+                </div>
+
+
                 <button type="submit" name="login_submit" class="auth-btn">Log in</button>
             </form>
             <p class="auth-switch">New here? <a href="register-resident.php">Register as a resident</a></p>
