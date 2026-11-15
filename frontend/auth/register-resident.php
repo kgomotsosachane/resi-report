@@ -2,15 +2,17 @@
 require_once __DIR__ . '/../../includes/functions.php';
 
 $messages = [
-    'empty'     => 'All fields are required.',
-    'name'      => 'Your name is too long (100 characters max).',
-    'email'     => 'Enter a valid email address.',
-    'password'  => 'Your password must be at least 8 characters.',
-    'residence' => 'Choose your residence.',
-    'room'      => 'Enter a room number.',
-    'exists'    => 'An account with this email already exists. Try logging in.',
-    'csrf'      => 'Your session expired. Please try again.',
-    'server'    => 'Something went wrong on our side. Please try again.',
+    'empty'          => 'All fields are required.',
+    'name'           => 'Your name is too long (100 characters max).',
+    'email'          => 'Enter a valid email address.',
+    'password'       => 'Your password must be at least 8 characters.',
+    'residence'      => 'Choose your residence.',
+    'room'           => 'Enter a room number.',
+    'room_taken'     => 'That room is already occupied. Check your room number, or ask your landlord.',
+    'residence_full' => 'This residence has no free rooms left. Please ask your landlord.',
+    'exists'         => 'An account with this email already exists. Try logging in.',
+    'csrf'           => 'Your session expired. Please try again.',
+    'server'         => 'Something went wrong on our side. Please try again.',
 ];
 
 $error = $messages[$_GET['error'] ?? ''] ?? '';
@@ -43,7 +45,7 @@ $residences = fetchResidences();
         <p class="auth-sub">Create an account to report or track maintenance issues.</p>
 
         <div class="auth-card">
-            <form class="auth-form" action="../../backend/register-resident-process.php" method="post" novalidate>
+            <form class="auth-form" id="register-form" action="../../backend/register-resident-process.php" method="post" novalidate>
                 <?= csrfField() ?>
 
                 <?php if ($error): ?>
@@ -65,8 +67,8 @@ $residences = fetchResidences();
                 <div class="field">
                     <label for="password">Password</label>
                     <div class="input-wrapper">
-                        <input type="password" id="password" name="password" autocomplete="current-password">
-                        <button type="button" onclick="togglePassword()"><i class="fa-solid fa-eye"></i></button>
+                        <input type="password" id="password" name="password" autocomplete="new-password">
+                        <button type="button" onclick="togglePassword()" aria-label="Show or hide password"><i class="fa-solid fa-eye"></i></button>
                     </div>
                 </div>
 
@@ -89,17 +91,20 @@ $residences = fetchResidences();
 
                     <div class="field">
                         <label for="room">Room</label>
-                        <input type="text" id="room" name="room" maxlength="10" inputmode="numeric"
+                        <input type="text" id="room" name="room" maxlength="10" autocomplete="off"
                             value="<?= e($old['room'] ?? '') ?>">
                     </div>
                 </div>
+
+                <!-- Live room check -->
+                <p id="room-status" class="field-hint" role="status" aria-live="polite" hidden></p>
 
                 <?php if (empty($residences)): ?>
                     <p class="field-hint">Your residence isn't listed yet. Ask your landlord to register it on ResiReport first.</p>
                 <?php endif; ?>
 
                 <input type="hidden" name="role" value="resident">
-                <button type="submit" name="register_submit" class="auth-btn">Create account</button>
+                <button type="submit" name="register_submit" class="auth-btn" id="register-btn">Create account</button>
             </form>
             <p class="auth-switch">Already have an account? <a href="login.php">Log in</a></p>
         </div>
@@ -108,12 +113,61 @@ $residences = fetchResidences();
     <script>
         function togglePassword() {
             const passwordInput = document.getElementById("password");
-            if (passwordInput.type === "password") {
-                passwordInput.type = "text";
-            } else {
-                passwordInput.type = "password";
-            }
+            passwordInput.type = passwordInput.type === "password" ? "text" : "password";
         }
+
+        (function() {
+            const residence = document.getElementById("residence");
+            const room = document.getElementById("room");
+            const statusEl = document.getElementById("room-status");
+            const button = document.getElementById("register-btn");
+            let timer = null;
+            let blocked = false;
+
+            const texts = {
+                taken: ["That room is already occupied. Check your room number, or ask your landlord.", "bad"],
+                full: ["This residence has no free rooms left. Please ask your landlord.", "bad"],
+                free: ["This room is available.", "ok"]
+            };
+
+            function show(status) {
+                const t = texts[status];
+                blocked = status === "taken" || status === "full";
+                button.disabled = blocked;
+                if (!t) {
+                    statusEl.hidden = true;
+                    return;
+                }
+                statusEl.textContent = t[0];
+                statusEl.className = "field-hint field-hint-" + t[1];
+                statusEl.hidden = false;
+            }
+
+            function check() {
+                const value = room.value.trim();
+                if (!residence.value || !value) {
+                    show("unknown");
+                    return;
+                }
+
+                fetch("../../backend/check-room.php?residence=" + encodeURIComponent(residence.value) +
+                        "&room=" + encodeURIComponent(value))
+                    .then(r => r.json())
+                    .then(d => show(d.status))
+                    .catch(() => show("unknown"));
+            }
+
+            function queue() {
+                clearTimeout(timer);
+                timer = setTimeout(check, 350);
+            }
+
+            room.addEventListener("input", queue);
+            residence.addEventListener("change", check);
+            if (room.value && residence.value) {
+                check();
+            }
+        })();
     </script>
 </body>
 
