@@ -80,7 +80,7 @@ $unread = 0;
 
         <a href="submit-issue.php">Report</a>
 
-        <a href="reports.php" class="active" aria-current="page">Alerts</a>
+        <a href="alerts.php" class="active" aria-current="page">Alerts</a>
 
     </nav>
 
