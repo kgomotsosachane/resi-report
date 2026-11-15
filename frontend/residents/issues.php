@@ -222,7 +222,7 @@ $statusLabels = [
             Report
         </a>
 
-        <a href="reports.php">
+        <a href="alerts.php">
             Alerts<?php if (!empty($unread)): ?> <span class="nav-badge"><?= (int) $unread ?></span><?php endif; ?>
         </a>
 
