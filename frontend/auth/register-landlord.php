@@ -79,25 +79,25 @@ unset($_SESSION['old']);
                                 <div class="field">
                                     <label for="fullname">Full name</label>
                                     <input type="text" id="fullname" name="fullname" autocomplete="name" maxlength="100"
-                                        value="<?= e($old['fullname'] ?? '') ?>">
+                                        value="<?= e($old['fullname'] ?? '') ?>" required>
                                 </div>
 
                                 <div class="field">
                                     <label for="email">Email</label>
                                     <input type="email" id="email" name="email" autocomplete="email"
-                                        value="<?= e($old['email'] ?? '') ?>">
+                                        value="<?= e($old['email'] ?? '') ?>" required>
                                 </div>
 
                                 <div class="field">
                                     <label for="phone">Phone number</label>
                                     <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="20" inputmode="tel"
-                                        value="<?= e($old['phone'] ?? '') ?>">
+                                        value="<?= e($old['phone'] ?? '') ?>" required>
                                 </div>
 
                                 <div class="field">
                                     <label for="password">Password</label>
                                     <div class="input-wrapper">
-                                        <input type="password" id="password" name="password" autocomplete="current-password">
+                                        <input type="password" id="password" name="password" autocomplete="current-password" required>
                                         <button type="button" onclick="togglePassword()"><i class="fa-solid fa-eye"></i></button>
                                     </div>
                                 </div>
@@ -112,25 +112,25 @@ unset($_SESSION['old']);
                                 <div class="field">
                                     <label for="property_name">Residence name</label>
                                     <input type="text" id="property_name" name="property_name" maxlength="100"
-                                        value="<?= e($old['property_name'] ?? '') ?>">
+                                        value="<?= e($old['property_name'] ?? '') ?>" required>
                                 </div>
 
                                 <div class="field">
                                     <label for="address">Street address</label>
                                     <input type="text" id="address" name="address" autocomplete="street-address" maxlength="255"
-                                        value="<?= e($old['address'] ?? '') ?>">
+                                        value="<?= e($old['address'] ?? '') ?>" required>
                                 </div>
 
                                 <div class="field">
                                     <label for="city">City / town</label>
                                     <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="100"
-                                        value="<?= e($old['city'] ?? '') ?>">
+                                        value="<?= e($old['city'] ?? '') ?>" required>
                                 </div>
 
                                 <div class="field">
                                     <label for="total_rooms">Number of rooms</label>
                                     <input type="number" id="total_rooms" name="total_rooms" min="1" max="2000" inputmode="numeric"
-                                        value="<?= e($old['total_rooms'] ?? '') ?>">
+                                        value="<?= e($old['total_rooms'] ?? '') ?>" required>
                                 </div>
                             </div>
 
