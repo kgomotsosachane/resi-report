@@ -1,7 +1,3 @@
-<?php
-
-
-?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,12 +23,14 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.php">Home</a></li>
                 <li><a href="index.php#features">Features</a></li>
+                <li><a href="index.php#landlords">For Landlords</a></li>
                 <li><a href="index.php#about">About Us</a></li>
+                <li><a href="frontend/pages/contact.php">Contact Us</a></li>
             </ul>
 
             <span class="nav-btns">
                 <a href="frontend/auth/login.php" class="btn-login">Login</a>
-                <a href="frontend/auth/register.php" class="btn-register">Register</a>
+                <a href="frontend/auth/register-landlord.php" class="btn-register">Register</a>
             </span>
 
             <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -44,11 +42,12 @@
     </header>
 
     <main>
+
         <section id="home">
 
             <div class="hero-content">
                 <div class="hero-text">
-                    <h2>Student Residence Maintenance</h2>
+                    <h2>Residential Maintenance Management</h2>
                     <p>Track every maintenance issue from report to repair.</p>
                 </div>
 
@@ -82,75 +81,49 @@
 
             </div>
 
-            <div class="how-it-work">
-
-                <div class="card">
-                    <h3>1. Report</h3>
-                    <p>Describe the problem and add a photo.</p>
-                </div>
-
-                <div class="card">
-                    <h3>2. Track</h3>
-                    <p>Monitor the status change from Open to Resolved.</p>
-                </div>
-
-                <div class="card">
-                    <h3>3. Resolve</h3>
-                    <p>Confirm the fix. Every update is kept.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="solution" class="section solution">
-
-            <h4>WHAT RESIREPORT DOES</h4>
-            <h2> One place for every repair request.</h2>
-            <p>Instead of a group chat, residents and landlords share one clear system, from the first report to the final fix.</p>
-
             <div class="solution-hero">
 
                 <div class="solution-card">
-                    <i class="fa-solid fa-check"></i>
-                    <h3>Nothing gets lost</h3>
-                    <p>Every report becomes its own issue, with a category, a photo and a room number, not a message in a chat.</p>
+                    <i class="fa-solid fa-1"></i>
+                    <h3>Report an Issue</h3>
+                    <p>Residents submit maintenance issues by selecting a category and describing the problem. Photos can be added to help explain the issue.</p>
                     <hr>
-                    <h4>WHO BENEFIT</h4>
+                    <h4>WHO BENEFITS</h4>
                     <p>Residents</p>
                 </div>
 
                 <div class="solution-card">
-                    <i class="fa-solid fa-check"></i>
-                    <h3>Everyone is accountable</h3>
-                    <p>Each issue has a status and a person assigned, so landlords see what is pending and residents see who is on it.</p>
+                    <i class="fa-solid fa-2"></i>
+                    <h3>Track Progress</h3>
+                    <p>Each report is reviewed and assigned for attention. Residents can follow its status and see updates as the issue moves from reported to in progress.</p>
                     <hr>
-                    <h4>WHO BENEFIT</h4>
+                    <h4>WHO BENEFITS</h4>
                     <p>Residents and landlords</p>
                 </div>
 
                 <div class="solution-card">
-                    <i class="fa-solid fa-check"></i>
-                    <h3>Every repair on record</h3>
-                    <p>Every update is saved with a date, so there is proof of what was reported and what was fixed.</p>
+                    <i class="fa-solid fa-3"></i>
+                    <h3>Get It Resolved</h3>
+                    <p>Once maintenance is completed, the report is marked as resolved with an update. This creates a record of reported issues and the actions taken.</p>
                     <hr>
-                    <h4>WHO BENEFIT</h4>
+                    <h4>WHO BENEFITS</h4>
                     <p>Landlords</p>
                 </div>
 
             </div>
         </section>
 
-
         <section id="features">
 
-            <h2 style="text-align: center; font-size: 2.5rem; font-weight: 900;">Made for residents and landlords</h2>
-            <p style="text-align: center; font-size: 1rem; font-weight: 600;"> Simple tools for the people who live there and the people who run it. </p>
+            <h2 class="section-title">Made for residents and landlords</h2>
+            <p class="section-sub">Simple tools for the people who live there and the people who run it.</p>
 
-            <div class="fetures2">
+            <div class="fetures-container">
 
                 <div class="residents">
                     <h4>For residents</h4>
 
-                    <h2 style="margin-bottom: 0.65rem;">Get your problem seen.</h2>
+                    <h2>Get your problem seen.</h2>
 
                     <ul class="feature-menu">
 
@@ -174,7 +147,7 @@
                             <i class="fa-solid fa-check"></i>
                             <span>
                                 <h3>Get updates</h3>
-                                <p>Know when your landlord responds or changes the status..</p>
+                                <p>Know when your landlord responds or changes the status.</p>
                             </span>
                         </li>
 
@@ -189,9 +162,9 @@
                 </div>
 
                 <div class="landlords">
-                    <h4>For landloards</h4>
+                    <h4>For landlords</h4>
 
-                    <h2 style="margin-bottom: 0.65rem;">Know what needs attention first.</h2>
+                    <h2>Know what needs attention first.</h2>
 
                     <ul class="feature-menu">
 
@@ -215,7 +188,7 @@
                             <i class="fa-solid fa-check"></i>
                             <span>
                                 <h3>Notes for residents</h3>
-                                <p>Update residents so the resident knows what happens next.</p>
+                                <p>Tell residents what happens next.</p>
                             </span>
                         </li>
 
@@ -232,44 +205,122 @@
             </div>
         </section>
 
+        <section id="landlords" class="ll">
+            <div class="ll-container">
+
+                <div class="ll-head">
+                    <span class="ll-label">For landlords</span>
+                    <h2>Know what is broken, who is on it, and what is done.</h2>
+                    <p>ResiReport gives you one clear list of every repair request, so nothing is missed and you can show the work you have done.</p>
+                </div>
+
+                <div class="ll-main">
+
+                    <div class="ll-benefits">
+                        <div class="ll-benefit">
+                            <span class="ll-icon"><i class="fa-solid fa-list-check"></i></span>
+                            <h3>Nothing slips through</h3>
+                            <p>Every request arrives as its own issue, with a photo, room and description, not as a message in a chat.</p>
+                        </div>
+                        <div class="ll-benefit">
+                            <span class="ll-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                            <h3>Urgent first</h3>
+                            <p>Urgent and overdue issues rise to the top, so the repairs that matter most never wait.</p>
+                        </div>
+                        <div class="ll-benefit">
+                            <span class="ll-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                            <h3>Proof of every repair</h3>
+                            <p>Each update is saved with a date, so you can show what was reported, when you responded and when it was fixed.</p>
+                        </div>
+                        <div class="ll-benefit">
+                            <span class="ll-icon"><i class="fa-solid fa-bell"></i></span>
+                            <h3>Less chasing</h3>
+                            <p>Residents see the status themselves, so there is less need to ask for updates.</p>
+                        </div>
+                    </div>
+
+                    <figure class="ll-dashboard">
+                        <div class="ll-dash-card">
+                            <div class="ll-dash-top">
+                                <strong>Issues in your residence</strong>
+                                <div class="ll-counts">
+                                    <span class="ll-count ll-count-open">Open <b>5</b></span>
+                                    <span class="ll-count ll-count-assigned">Assigned <b>2</b></span>
+                                    <span class="ll-count ll-count-progress">In progress <b>3</b></span>
+                                </div>
+                            </div>
+                            <div class="ll-row ll-row-urgent">
+                                <div><strong>No hot water</strong><small>Block M showers</small></div>
+                                <span class="ll-pill ll-pill-urgent">Urgent</span>
+                            </div>
+                            <div class="ll-row">
+                                <div><strong>Broken door handle</strong><small>Room T12</small></div>
+                                <span class="ll-pill ll-pill-assigned">Assigned</span>
+                            </div>
+                            <div class="ll-row">
+                                <div><strong>Leaking tap</strong><small>Block M kitchen</small></div>
+                                <span class="ll-pill ll-pill-progress">In progress</span>
+                            </div>
+                        </div>
+                    </figure>
+
+                </div>
+
+            </div>
+        </section>
+
         <section id="about" class="about">
+
             <div class="about-container">
 
-                <img src="images/issues.png" width="400" height="700"
+                <img src="images/issues.png" width="400" height="400"
                     alt="Example dark-mode group chat where repair requests are reported and go unanswered"
                     loading="lazy">
 
                 <div class="about-text">
                     <span class="about-label">ABOUT US</span>
-                    <h2>We make sure every repair <br> request gets seen.</h2>
+                    <h2>We make sure every repair request gets seen.</h2>
 
                     <p>We believe asking for a repair should be simple, and knowing it has been heard should never be a guess. Where you live shapes how you sleep, study and feel, and the things that break there deserve a real answer.</p>
-                    <br>
                     <p>ResiReport was built to change that. We give residents a clear way to report a problem, and landlords a clear view of everything that needs attention, so neither side has to guess.</p>
-                    <br>
-                    <p>Every request on ResiReport has a status, an owner and a record, from the first report to the final repair. That means problems are seen early, handled properly and never forgotten.</p>
-                    <br>
                     <p class="about-mission">Our mission: a home that works, for everyone who lives in it.</p>
+                    <ul class="mission-cards">
+
+                        <li class="mission-card">
+                            <span class="mission-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                            <h3>Accountability</h3>
+                            <p>Ensuring every reported issue is tracked, addressed and followed through.</p>
+                        </li>
+
+                        <li class="mission-card">
+                            <span class="mission-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <h3>Clarity</h3>
+                            <p>Making maintenance reporting and communication simple and transparent.</p>
+                        </li>
+
+                        <li class="mission-card">
+                            <span class="mission-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                            <h3>Care</h3>
+                            <p>Prioritising student well-being through better living environments.</p>
+                        </li>
+
+                    </ul>
                 </div>
+
             </div>
         </section>
 
-  
-
+        <!-- Call to action -->
         <section id="join-us" class="cta">
 
             <h2>Ready to try ResiReport?</h2>
             <p class="cta-lead">Create a free account in under a minute.</p>
 
-
             <div class="cta-buttons">
-                <a href="frontend/auth/register.php" class="cta-btn cta-btn-primary">Register now</a>
+                <a href="frontend/auth/register-landlord.php" class="cta-btn cta-btn-primary">Register now</a>
                 <a href="frontend/auth/login.php" class="cta-btn cta-btn-outline">Login</a>
             </div>
 
-            <p class="cta-note">Free to use. No installation. Works on your phone.</p>
-
-            </div>
         </section>
 
     </main>
@@ -282,34 +333,51 @@
 
                 <div class="footer-brand">
                     <a href="index.php" class="footer-logo">
-                        <img src="images/logo-footer.png" alt="" width="150" height="30">
+                        <img src="images/logo-footer.png" alt="ResiReport" width="150" height="30">
                     </a>
-                    <p>A web-based reporting and tracking system that helps student residents and landlords log, assign and resolve maintenance issues.</p>
+                    <p>A web-based maintenance management platform that connects residents and landlords to report, track and resolve maintenance issues efficiently.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-square-facebook"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="X">
+                            <i class="fa-brands fa-square-x-twitter"></i>
+                        </a>
+
+                        <a href="#" aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <nav class="footer-col" aria-label="Quick navigation">
+                <nav class="footer-col" aria-label="Navigation">
                     <h3>Navigation</h3>
                     <ul>
                         <li><a href="index.php">Home</a></li>
                         <li><a href="index.php#features">Features</a></li>
+                        <li><a href="index.php#landlords">For Landlords</a></li>
                         <li><a href="index.php#about">About</a></li>
                     </ul>
                 </nav>
 
-                <nav class="footer-col" aria-label="Quick navigation">
-                    <h3>ACCOUNT</h3>
+                <nav class="footer-col" aria-label="Account">
+                    <h3>Account</h3>
                     <ul>
                         <li><a href="frontend/auth/login.php">Login</a></li>
-                        <li><a href="frontend/auth/register.php">Register</a></li>
-                        <li><a href="index.php#about">Admin</a></li>
+                        <li><a href="frontend/auth/register-landlord.php">Register</a></li>
                     </ul>
                 </nav>
 
                 <nav class="footer-col" aria-label="Support">
-                    <h3>Contact</h3>
+                    <h3>Support</h3>
                     <ul>
-                        <li><a href="index.php#contact">Contact Us</a></li>
-
+                        <li><a href="frontend/pages/contact.php">Contact Us</a></li>
+                        <li><a href="frontend/pages/contact.php#faq">FAQ's</a></li>
                     </ul>
                 </nav>
 
@@ -325,7 +393,7 @@
         </div>
     </footer>
 
-    <script src="js/nav.js"></script>
+    <script src="js/toggle.js"></script>
 </body>
 
 </html>
