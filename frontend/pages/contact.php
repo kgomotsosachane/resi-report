@@ -127,6 +127,31 @@
 
         </section>
 
+        <section class="faq" id="faq">
+            <h2>Frequently Asked Questions</h2>
+            <details>
+                <summary>How does ResiReport help landlords?</summary>
+                <p>ResiReport helps landlords centralise maintenance requests, organise reported problems, prioritise repairs, assign maintenance tasks and monitor outstanding issues.</p>
+            </details>
+            <details>
+                <summary>Can landlords manage multiple maintenance requests?</summary>
+                <p>Yes. The platform is designed to help landlords manage multiple reports from residents in one centralised system, making it easier to monitor maintenance activities and identify recurring problems.</p>
+            </details>
+            <details>
+                <summary>What types of maintenance issues can be reported?</summary>
+                <p>Residents can report various residence-related issues, including plumbing problems, electrical faults, damaged furniture, broken fixtures, water leaks and general building maintenance concerns.</p>
+            </details>
+            <details>
+                <summary>What should I do if I experience an emergency?</summary>
+                <p>For urgent situations involving immediate danger, such as serious electrical hazards, flooding or other safety threats, contact your residence management or the appropriate emergency services immediately. Do not rely solely on the platform for emergency assistance.</p>
+            </details>
+            <details>
+                <summary>What happens if my maintenance issue is not resolved?</summary>
+                <p>If an issue remains unresolved, it can be followed up with the responsible management team. Unresolved or delayed reports can also be escalated for further attention.</p>
+            </details>
+
+        </section>
+
     </main>
 
     <footer class="site-footer">
@@ -164,6 +189,7 @@
                     <h3>Support</h3>
                     <ul>
                         <li><a href="contact.php">Contact Us</a></li>
+                        <li><a href="contact.php#faq">FAQ's</a></li>
                     </ul>
                 </nav>
 
