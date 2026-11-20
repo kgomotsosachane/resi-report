@@ -124,4 +124,20 @@
   --alert-error-bg: var(--color-urgent-bg);
   --alert-error-text: var(--color-urgent);
 
+    /* Warning (amber) */
+  --color-warn-bg: #fffbeb;
+  --color-warn-border: #fde68a;
+  --color-warn-text: #78350f;
+
+  /* Soft backgrounds */
+  --color-success-bg-soft: #ecfdf5;
+  --color-error-bg-soft: #fef2f2;
+  --color-brand-bg: #eff6ff;
+
+  /* Borders */
+  --color-danger-border: #fca5a5;
+
+  /* Font size */
+  --font-size-body-sm: 0.9375rem;
+
 }
