@@ -17,6 +17,7 @@ body {
     line-height: var(--line-height-base);
     background: var(--color-page);
     color: var(--color-text);
+    overflow-x: clip;         
 }
 
 .auth-header {
@@ -77,8 +78,6 @@ body {
     box-shadow: var(--shadow-sm);
 }
 
-/* ----- Form ----- */
-
 .auth-form {
     display: flex;
     flex-direction: column;
@@ -90,6 +89,51 @@ body {
     flex-direction: column;
     gap: var(--space-2);
     min-width: 0;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding-right: 36px;
+    box-sizing: border-box;
+}
+
+.input-wrapper button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: var(--color-muted);
+}
+
+.forgot-password {
+    display: flex;
+    justify-content: space-between;
+}
+
+.forgot-password span p{
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+}
+
+.forgot-password a {
+    color: var(--color-brand-dark);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+}
+
+.field button i {
+    font-size: var(--font-size-md);
+
 }
 
 .field label,
@@ -130,15 +174,22 @@ fieldset.field {
 /* ----- Resident / Landlord toggle ----- */
 
 .role-toggle {
+    position: relative;             
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-3);
 }
 
-.role-toggle input {
+.role-toggle input[type="radio"] {
     position: absolute;
     opacity: 0;
     pointer-events: none;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
 
 .role-toggle label {
@@ -155,18 +206,16 @@ fieldset.field {
     transition: background var(--transition), color var(--transition);
 }
 
-.role-toggle input:checked + label {
+.role-toggle input:checked+label {
     background: var(--color-brand);
     border-color: var(--color-brand);
     color: var(--color-white);
 }
 
-.role-toggle input:focus-visible + label {
+.role-toggle input:focus-visible+label {
     outline: 0.1875rem solid var(--color-focus);
     outline-offset: 2px;
 }
-
-/* ----- Residence + room row ----- */
 
 .field-row {
     display: grid;
@@ -181,8 +230,6 @@ fieldset.field {
 .field-row.no-room .room-field {
     display: none;
 }
-
-/* ----- Button + alerts ----- */
 
 .auth-btn {
     min-height: 3.25rem;
@@ -205,6 +252,11 @@ fieldset.field {
 .auth-btn:focus-visible {
     outline: 0.1875rem solid var(--color-focus);
     outline-offset: 2px;
+}
+
+.auth-btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .alert {
@@ -351,7 +403,6 @@ a.role-chip:focus-visible {
     color: var(--color-muted);
 }
 
-/* Shown only when JavaScript is running */
 .js-only {
     display: none;
 }
@@ -373,6 +424,16 @@ a.role-chip:focus-visible {
 .field-hint {
     font-size: var(--font-size-sm);
     color: var(--color-muted);
+}
+
+.field-hint-ok {
+    color: var(--color-success);
+    font-weight: var(--font-weight-semibold);
+}
+
+.field-hint-bad {
+    color: var(--color-danger);
+    font-weight: var(--font-weight-semibold);
 }
 
 .check-row {
@@ -426,11 +487,9 @@ a.role-chip:focus-visible {
     outline-offset: 2px;
 }
 
-.auth-switch + .auth-switch {
+.auth-switch+.auth-switch {
     margin-top: var(--space-2);
 }
-
-/* ===== Landlord registration: desktop layout ===== */
 
 .field-grid {
     display: grid;
@@ -451,7 +510,6 @@ a.role-chip:focus-visible {
     }
 }
 
-/* Desktop: intro panel on the left, form on the right */
 @media (min-width: 64rem) {
     .auth-header {
         padding-inline: max(var(--space-7), calc((100% - 70rem) / 2));
