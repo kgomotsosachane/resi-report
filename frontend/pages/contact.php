@@ -1,3 +1,13 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once __DIR__ . '/../../includes/functions.php';
+
+$error   = $_GET['error'] ?? '';
+$success = $_GET['success'] ?? '';
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -65,7 +75,7 @@
                             <i class="fa-solid fa-envelope"></i>
                             <span>
                                 <h3>Email Address</h3>
-                                <p><a href="">resireport@support.co.za</a></p>
+                                <p><a href="mailto:resireport@support.co.za">resireport@support.co.za</a></p>
                             </span>
                         </li>
 
@@ -89,31 +99,38 @@
                 </div>
 
 
-                <form action="" method="post" class="contact-form" novalidate>
+                <form action="../../backend/contact-form.php" method="post" class="contact-form" novalidate>
+                    <?= csrfField() ?>
 
                     <div class="contact-card">
                         <h3 style="text-align: center; color: #ffff; font-size: 1.875rem; font-weight: 700; margin-bottom: 1.2rem;">Send us a message</h3>
 
+                        <?php if ($success === 'sent'): ?>
+                            <p class="form-success" role="alert">Message sent</p>
+                        <?php elseif ($error): ?>
+                            <p class="form-error" role="alert"><?= htmlspecialchars($error) ?></p>
+                        <?php endif; ?>
+
                         <div class="form-row">
                             <div class="field">
                                 <label for="name">Name</label>
-                                <input class="input" type="text" name="name" id="name" autocomplete="name" maxlength="100" required>
+                                <input class="input" type="text" name="name" id="name" autocomplete="name" maxlength="100">
                             </div>
 
                             <div class="field">
                                 <label for="email">Email</label>
-                                <input class="input" type="email" name="email" id="email" autocomplete="email" maxlength="150" required>
+                                <input class="input" type="email" name="email" id="email" autocomplete="email" maxlength="190">
                             </div>
                         </div>
 
                         <div class="field">
-                            <label for="email">Subject</label>
-                            <input type="text" name="subject" id="subject" maxlength="150" required>
+                            <label for="subject">Subject</label>
+                            <input class="input" type="text" name="subject" id="subject" maxlength="150">
                         </div>
 
                         <div class="field">
                             <label for="message">Message</label>
-                            <textarea class="input" name="message" id="message" rows="6" maxlength="1000" required></textarea>
+                            <textarea class="input" name="message" id="message" rows="6" maxlength="1000"></textarea>
                         </div>
 
                         <button type="submit" class="btn">Send Message <i class="fa-regular fa-paper-plane"></i></button>
@@ -121,7 +138,6 @@
                     </div>
 
                 </form>
-
 
             </div>
 

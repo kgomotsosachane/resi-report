@@ -38,6 +38,16 @@ include '../../includes/dash-top.php';
 </div>
 <?php endif; ?>
 
+<?php if (!getCaretakers($residenceId, true)): ?>
+<div class="dash-alert">
+    <div>
+        <strong>You haven't added any caretakers yet</strong>
+        <span>Create a login for each caretaker or house representative so you can assign them issues.</span>
+    </div>
+    <a href="caretakers.php" class="dbtn">Add a caretaker</a>
+</div>
+<?php endif; ?>
+
 <!-- Issue counts -->
 <div class="dash-stats">
     <div class="dcard stat"><?= status_pill('open') ?><span class="stat-num"><?= (int) $counts['open'] ?></span><small>Waiting to be handled</small></div>
