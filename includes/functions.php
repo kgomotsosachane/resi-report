@@ -168,3 +168,135 @@ function changePassword(int $userId, string $newPassword): void
         $_SESSION['user']['must_change'] = false;
     }
 }
+
+// ---- History ----
+
+// Add a line to the issue history
+function logIssueEvent(int $issueId, ?int $authorId, string $kind, ?string $status = null, ?string $note = null): void
+{
+    try {
+        $note = $note !== null ? trim($note) : '';
+        getDB()->prepare(
+            'INSERT INTO issue_updates (issue_id, author_id, kind, status, note) VALUES (?, ?, ?, ?, ?)'
+        )->execute([$issueId, $authorId, $kind, $status, $note !== '' ? mb_substr($note, 0, 500) : null]);
+    } catch (Throwable $e) {
+        error_log('logIssueEvent failed (run database/features.sql?): ' . $e->getMessage());
+    }
+}
+
+// History of an issue, oldest first
+function getIssueHistory(int $issueId): array
+{
+    try {
+        $stmt = getDB()->prepare(
+            'SELECT h.kind, h.status, h.note, h.created_at, u.full_name, u.role
+             FROM issue_updates h
+             LEFT JOIN users u ON u.id = h.author_id
+             WHERE h.issue_id = ?
+             ORDER BY h.created_at, h.id'
+        );
+        $stmt->execute([$issueId]);
+        return $stmt->fetchAll();
+    } catch (Throwable $e) {
+        error_log('getIssueHistory failed (run database/features.sql?): ' . $e->getMessage());
+        return [];
+    }
+}
+
+// One sentence for a history row
+function describeIssueEvent(array $event): string
+{
+    $labels = ['open' => 'open', 'assigned' => 'assigned', 'in_progress' => 'in progress', 'resolved' => 'resolved'];
+
+    return match ($event['kind']) {
+        'reported'  => 'Reported' . (!empty($event['full_name']) ? ' by ' . $event['full_name'] : ''),
+        'assigned'  => !empty($event['note']) ? 'Assigned to ' . $event['note'] : 'Unassigned',
+        'status'    => 'Marked ' . ($labels[$event['status'] ?? ''] ?? (string) $event['status']),
+        'confirmed' => 'Resident confirmed it is fixed',
+        'reopened'  => 'Resident reopened the issue',
+        default     => 'Update',
+    };
+}
+
+
+// ---- Notifications ----
+
+// Save a notification for one user
+function addNotification(int $userId, string $type, string $title, string $body = '', ?string $link = null, ?int $issueId = null): void
+{
+    try {
+        getDB()->prepare(
+            'INSERT INTO notifications (user_id, issue_id, type, title, body, link) VALUES (?, ?, ?, ?, ?, ?)'
+        )->execute([
+            $userId,
+            $issueId,
+            $type,
+            mb_substr($title, 0, 150),
+            $body !== '' ? mb_substr($body, 0, 300) : null,
+            $link,
+        ]);
+
+        if (NOTIFY_BY_EMAIL) {
+            $stmt = getDB()->prepare('SELECT email FROM users WHERE id = ?');
+            $stmt->execute([$userId]);
+            $email = (string) $stmt->fetchColumn();
+            if ($email !== '') {
+                @mail($email, 'ResiReport: ' . $title, $body . "\n\nOpen ResiReport to see the details.", 'From: no-reply@resireport.local');
+            }
+        }
+    } catch (Throwable $e) {
+        error_log('addNotification failed (run database/features.sql?): ' . $e->getMessage());
+    }
+}
+
+// Notify every landlord of a residence
+function notifyResidenceLandlords(int $residenceId, string $type, string $title, string $body = '', ?string $link = null, ?int $issueId = null): void
+{
+    try {
+        $stmt = getDB()->prepare('SELECT id FROM users WHERE residence_id = ? AND role IN ("landlord", "admin")');
+        $stmt->execute([$residenceId]);
+        foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $landlordId) {
+            addNotification((int) $landlordId, $type, $title, $body, $link, $issueId);
+        }
+    } catch (Throwable $e) {
+        error_log('notifyResidenceLandlords failed: ' . $e->getMessage());
+    }
+}
+
+// Number of unread notifications
+function countUnreadNotifications(int $userId): int
+{
+    try {
+        $stmt = getDB()->prepare('SELECT COUNT(*) FROM notifications WHERE user_id = ? AND is_read = 0');
+        $stmt->execute([$userId]);
+        return (int) $stmt->fetchColumn();
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
+// Latest notifications for a user
+function getNotifications(int $userId, int $limit = 30): array
+{
+    try {
+        $stmt = getDB()->prepare(
+            'SELECT id, type, title, body, link, is_read, created_at
+             FROM notifications WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT ' . (int) $limit
+        );
+        $stmt->execute([$userId]);
+        return $stmt->fetchAll();
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+// Mark all as read
+function markNotificationsRead(int $userId): void
+{
+    try {
+        getDB()->prepare('UPDATE notifications SET is_read = 1 WHERE user_id = ? AND is_read = 0')->execute([$userId]);
+    } catch (Throwable $e) {
+        error_log('markNotificationsRead failed: ' . $e->getMessage());
+    }
+}
+
