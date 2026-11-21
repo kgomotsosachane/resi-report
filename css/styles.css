@@ -1088,6 +1088,22 @@ main {
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
+.form-error,
+.form-success {
+    padding: var(--space-3);
+    border-radius: 8px;
+    margin-bottom: var(--space-2);
+}
+
+.form-success {
+    color: var(--color-success);
+    background-color: rgb(172, 207, 172);
+}
+
+.form-error {
+    color: var(--color-urgent);
+    background-color: rgb(214, 159, 168);
+}
 
 .contact-form .field {
     display: flex;
@@ -1174,7 +1190,7 @@ main {
     padding: 2rem 5%;
 }
 
-.faq > h2 {
+.faq>h2 {
     font-size: var(--font-size-2xl);
     font-weight: var(--font-weight-black);
     text-align: center;
@@ -1189,8 +1205,8 @@ main {
     padding: 0;
     overflow: hidden;
     transition: border-color 0.3s ease,
-                box-shadow 0.3s ease,
-                transform 0.3s ease;
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
 }
 
 
@@ -1239,7 +1255,7 @@ main {
     font-weight: 500;
 
     transition: transform 0.3s ease,
-                background-color 0.3s ease;
+        background-color 0.3s ease;
 }
 
 .faq details[open] {
@@ -1298,7 +1314,7 @@ main {
         padding: 1.5rem 5%;
     }
 
-    .faq > h2 {
+    .faq>h2 {
         font-size: 1.6rem;
         margin-bottom: 1.5rem;
     }
@@ -1324,7 +1340,7 @@ main {
         margin: 2rem auto;
     }
 
-    .faq > h2 {
+    .faq>h2 {
         font-size: 1.4rem;
         margin-bottom: 1.2rem;
     }
