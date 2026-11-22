@@ -8,7 +8,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$as = ($_POST['role'] ?? '') === 'landlord' ? 'landlord' : 'resident';
+$as = (string) ($_POST['role'] ?? '');
+if (!in_array($as, ['resident', 'landlord', 'caretaker'], true)) {
+    $as = 'resident';
+}
 
 function back(string $code, string $as): void
 {
@@ -33,15 +36,14 @@ if (isset($_POST['login_submit'])) {
         $result = loginUser($email, $password, $as);
 
         if ($result['success']) {
-            $dest = $result['role'] === 'resident'
-                ? '../frontend/residents/issues.php'
-                : '../frontend/landlord/dashboard.php';
+            if (!empty($_SESSION['user']['must_change'])) {
+                header('Location: ../frontend/auth/change-password.php');
+                exit;
+            }
 
-            header("Location: $dest");
+            header('Location: ' . roleHome($result['role'], '../frontend/'));
             exit;
         }
-
-        back($result['error'] ?? 'invalid', $as);
     }
 
     back('invalid', $as);
