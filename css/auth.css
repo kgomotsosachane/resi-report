@@ -78,6 +78,17 @@ body {
     box-shadow: var(--shadow-sm);
 }
 
+.auth-card select {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: .75rem;
+    background: #fff;
+    font: inherit;
+}
+
 .auth-form {
     display: flex;
     flex-direction: column;
@@ -171,52 +182,7 @@ fieldset.field {
     border-color: var(--color-focus);
 }
 
-/* ----- Resident / Landlord toggle ----- */
-
-.role-toggle {
-    position: relative;             
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-3);
-}
-
-.role-toggle input[type="radio"] {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-    width: 1px;
-    height: 1px;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-.role-toggle label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
-    background: var(--color-white);
-    color: var(--color-ink);
-    font-weight: var(--font-weight-bold);
-    cursor: pointer;
-    transition: background var(--transition), color var(--transition);
-}
-
-.role-toggle input:checked+label {
-    background: var(--color-brand);
-    border-color: var(--color-brand);
-    color: var(--color-white);
-}
-
-.role-toggle input:focus-visible+label {
-    outline: 0.1875rem solid var(--color-focus);
-    outline-offset: 2px;
-}
-
+/* ----- User ----- */
 .field-row {
     display: grid;
     grid-template-columns: 1fr 6rem;
@@ -307,7 +273,6 @@ fieldset.field {
         padding: var(--padding-card-lg);
     }
 }
-
 
 .field-label {
     font-size: var(--font-size-base);
@@ -564,3 +529,4 @@ a.role-chip:focus-visible {
         padding: var(--space-6);
     }
 }
+
