@@ -8,12 +8,15 @@ $messages = [
     'email' => 'Email registered.',
 ];
 
-$selectedRole = ($_GET['role'] ?? '') === 'landlord' ? 'landlord' : 'resident';
-$error  = $messages[$_GET['error'] ?? ''] ?? '';
-$notice = match ($_GET['registered'] ?? '') {
-    'landlord' => 'Your landlord account is ready. Log in to manage your residence.',
-    '1'        => 'Account created. Log in to continue.',
-    default    => '',
+$roles        = ['resident', 'landlord', 'caretaker'];
+$selectedRole = in_array($_GET['role'] ?? '', $roles, true) ? $_GET['role'] : 'resident';
+$error        = $messages[$_GET['error'] ?? ''] ?? '';
+
+$notice = match (true) {
+    ($_GET['registered'] ?? '') === 'landlord' => 'Your account is ready. Log in to manage your residence.',
+    ($_GET['registered'] ?? '') === '1'        => 'Account created. Log in to continue.',
+    isset($_GET['reset'])                      => 'Password updated. Log in with your new password.',
+    default                                    => '',
 };
 ?>
 <!DOCTYPE html>
@@ -51,13 +54,11 @@ $notice = match ($_GET['registered'] ?? '') {
 
                 <fieldset class="field">
                     <legend>I am a</legend>
-                    <div class="role-toggle">
-                        <input type="radio" id="role-resident" name="role" value="resident" <?= $selectedRole === 'resident' ? 'checked' : '' ?>>
-                        <label for="role-resident">Resident</label>
-
-                        <input type="radio" id="role-landlord" name="role" value="landlord" <?= $selectedRole === 'landlord' ? 'checked' : '' ?>>
-                        <label for="role-landlord">Landlord</label>
-                    </div>
+                    <select id="login-as" name="role">
+                        <?php foreach (['resident' => 'Resident', 'landlord' => 'Landlord', 'caretaker' => 'Caretaker'] as $value => $label): ?>
+                            <option value="<?= $value ?>" <?= $selectedRole === $value ? 'selected' : '' ?>><?= $label ?></option>
+                        <?php endforeach; ?>
+                    </select>
                 </fieldset>
 
                 <div class="field">
