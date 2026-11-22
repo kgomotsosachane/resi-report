@@ -2,12 +2,16 @@
 require_once __DIR__ . '/../../includes/functions.php';
 
 $messages = [
-    'empty'   => 'Enter your email',
-    'csrf'    => 'Your session expired. Please try again.',
-    'email' => 'Email registered.',
+    'empty'     => 'Enter your email',
+    'csrf'      => 'Your session expired. Please try again.',
+    'email'     => 'Please enter a valid email address.',
+    'not_found' => 'No account is registered with that email.',
+    'mail'      => 'We could not send the email. Please try again later.',
+    'server'    => 'Something went wrong. Please try again.',
 ];
 
-$error  = $messages[$_GET['error'] ?? ''] ?? '';
+$error = $messages[$_GET['error'] ?? ''] ?? '';
+$sent  = isset($_GET['sent']);
 
 ?>
 
@@ -33,12 +37,16 @@ $error  = $messages[$_GET['error'] ?? ''] ?? '';
 
     <main class="auth-main">
         <div class="auth-card">
-            <form class="auth-form" action="../../backend/forgot-password.php" method="post">
+            <form class="auth-form" action="../../backend/forgot-password.php" method="post" novalidate>
 
                 <i class="fa-solid fa-user-lock" style="font-size: var(--font-size-2xl) ; color: var(--color-brand); text-align: center;"></i>
                 <h2 style="text-align: center; font-size: var(--font-size-xl) ;color: var(--color-brand);">Reset Password</h2>
 
                 <?= csrfField() ?>
+
+                <?php if ($sent): ?>
+                    <p class="alert alert-success" role="status">We sent a reset link to your email. It works for <?= (int) PASSWORD_RESET_MINUTES ?> minutes.</p>
+                <?php endif; ?>
 
                 <?php if ($error): ?>
                     <p class="alert alert-error" role="alert"><?= e($error) ?></p>
