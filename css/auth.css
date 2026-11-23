@@ -17,7 +17,7 @@ body {
     line-height: var(--line-height-base);
     background: var(--color-page);
     color: var(--color-text);
-    overflow-x: clip;         
+    overflow-x: clip;
 }
 
 .auth-header {
@@ -131,7 +131,7 @@ body {
     justify-content: space-between;
 }
 
-.forgot-password span p{
+.forgot-password span p {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-bold);
 }
@@ -530,3 +530,90 @@ a.role-chip:focus-visible {
     }
 }
 
+/* Change temporary password for caretakers styling */
+.cp-container {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: var(--color-page);
+    line-height: var(--line-height-base);
+}
+
+.cp-card {
+    width: 100%;
+    max-width: 26rem;
+    padding: var(--padding-card-lg);
+    background: var(--color-card);
+    border: var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.cp-card h1 {
+    margin: 0 0 var(--space-1);
+    font-size: var(--font-size-xl);
+    color: var(--color-ink);
+}
+
+.cp-card p {
+    margin: 0 0 var(--space-5);
+    color: var(--color-muted);
+}
+
+.cp-form label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+}
+
+.cp-form input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--padding-control);
+    margin-bottom: var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    font: inherit;
+}
+
+.cp-form input:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+    border-color: var(--color-brand);
+}
+
+.cp-form button {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-brand);
+    color: var(--color-white);
+    font: inherit;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+}
+
+.cp-form button:hover {
+    background: var(--color-brand-dark);
+}
+
+.cp-form .error {
+    padding: var(--padding-input);
+    margin-bottom: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--alert-error-bg);
+    color: var(--alert-error-text);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-body-sm);
+}
+
+.cp-form .hint {
+    margin: var(--space-4);
+    font-size: var(--font-size-sm);
+}
