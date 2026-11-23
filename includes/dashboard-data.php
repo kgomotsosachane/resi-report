@@ -111,17 +111,16 @@ function dashPendingResidents(int $residenceId): array
     return $out;
 }
 
-/**
- * Unresolved issues, most important first:
- * urgent, then overdue, then by priority, unassigned before assigned, oldest first.
- */
+/* Issues needing the landlord: urgent, overdue or unassigned, most important first. */
 function dashAttentionIssues(int $residenceId, int $limit = 6): array
 {
     $stmt = getDB()->prepare(
-        'SELECT i.id, i.title, i.urgency AS priority, i.status, i.assigned_to,
+        'SELECT i.id, i.title, i.urgency AS priority, i.status,
+                COALESCE(c.full_name, NULLIF(i.assigned_to, "")) AS assigned_to,
                 COALESCE(NULLIF(i.location, ""), CONCAT("Room ", i.room)) AS place,
                 TIMESTAMPDIFF(MINUTE, i.created_at, NOW()) AS age_minutes
          FROM issues i
+         LEFT JOIN users c ON c.id = i.assigned_user_id
          WHERE i.residence_id = ? AND i.status <> "resolved"'
     );
     $stmt->execute([$residenceId]);
@@ -130,15 +129,21 @@ function dashAttentionIssues(int $residenceId, int $limit = 6): array
     $items = [];
 
     foreach ($stmt->fetchAll() as $r) {
-        $age     = (int) $r['age_minutes'];
-        $overdue = isOverdue($r['priority'], $age, $r['status']);
+        $age        = (int) $r['age_minutes'];
+        $overdue    = isOverdue($r['priority'], $age, $r['status']);
+        $unassigned = $r['assigned_to'] === null;
+
+        // Handled and on time: nothing for the landlord to do
+        if ($r['priority'] !== 'urgent' && !$overdue && !$unassigned) {
+            continue;
+        }
 
         $items[] = [
             'sort' => [
                 $r['priority'] === 'urgent' ? 0 : 1,
                 $overdue ? 0 : 1,
                 $rank[$r['priority']] ?? 3,
-                $r['assigned_to'] === null ? 0 : 1,
+                $unassigned ? 0 : 1,
                 -$age,
             ],
             'row' => [
