@@ -59,6 +59,11 @@ main {
     list-style: none;
 }
 
+.nav-links .mobile-login {
+    display: none;
+}
+
+
 .nav-links a {
     margin: 0 0.625rem;
     text-decoration: none;
