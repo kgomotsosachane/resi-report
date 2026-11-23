@@ -26,8 +26,8 @@ $nav = $nav ?? [
     'issues'    => ['issues.php',    'fa-list-check',        'Issues',    $menuCounts['issues'] ?? 0],
     'residents' => ['residents.php', 'fa-users',             'Residents', $menuCounts['residents'] ?? 0],
     'caretakers' => ['caretakers.php', 'fa-screwdriver-wrench', 'Caretakers', 0],
-    'settings'  => ['settings.php',  'fa-gear',              'Settings',  0],
 ];
+
 $homeLink = array_key_first($nav) ? $nav[array_key_first($nav)][0] : 'dashboard.php';
 ?>
 <!DOCTYPE html>
