@@ -69,7 +69,6 @@ function caretaker_nav(int $openJobs = 0): array
     return [
         'overview' => ['dashboard.php', 'fa-table-cells-large', 'Overview',  0],
         'issues'   => ['issues.php',    'fa-list-check',        'My issues', $openJobs],
-        'settings' => ['settings.php',  'fa-gear',              'Settings',  0],
     ];
 }
 
