@@ -26,6 +26,11 @@
                 <li><a href="index.php#landlords">For Landlords</a></li>
                 <li><a href="index.php#about">About Us</a></li>
                 <li><a href="frontend/pages/contact.php">Contact Us</a></li>
+                <li class="mobile-login">
+                    <a class="login" href="frontend/auth/login.php">
+                        Login
+                    </a>
+                </li>
             </ul>
 
             <span class="nav-btns">
