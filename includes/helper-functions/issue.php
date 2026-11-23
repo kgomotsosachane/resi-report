@@ -107,7 +107,7 @@ function submitIssue(array $user, array $post, array $file = []): array
 
         logIssueEvent($issueId, (int) $user['id'], 'reported', 'open', null);
 
-        // Send it to a caretaker who handles this category (if there is one)
+        // Send it to a caretaker who handles this category 
         autoAssignIssue($issueId, (int) $user['residence_id'], $category);
 
         notifyResidenceLandlords(
@@ -143,7 +143,6 @@ function issueErrorMessage(string $code): string
     ][$code] ?? 'Something went wrong. Please try again.';
 }
 
-// Insert the issue and return its id
 function createIssue(array $issue): int
 {
     $db   = getDB();
@@ -260,7 +259,7 @@ function updateIssueStatus(int $issueId, int $residenceId, string $status, strin
     return true;
 }
 
-// Older way: assign by typing a name (use assignIssueToCaretaker instead)
+// Assign issue to caretakers
 function assignIssue(int $issueId, int $residenceId, string $assignedTo, ?int $byUserId = null): void
 {
     $assignedTo = mb_substr(trim($assignedTo), 0, 100);
