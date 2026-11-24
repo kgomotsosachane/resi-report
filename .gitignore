@@ -1,4 +1,6 @@
-database/schema.sql
+config/*
+database/*
 images/
-storage/logs/*
-config/database.php
+uploads/
+/vendor/
+includes/PHPMailer/*
