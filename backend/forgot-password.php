@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/functions.php';
 
 $page = '../frontend/auth/forgot-password.php';
+$user = currentUser();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: $page");
@@ -38,11 +39,11 @@ try {
         header("Location: $page?error=mail");
         exit;
     }
+    
 } catch (Throwable $e) {
     error_log('Forgot password failed: ' . $e->getMessage());
     header("Location: $page?error=server");
     exit;
-    
 }
 
 header("Location: $page?sent=1");
