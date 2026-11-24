@@ -1,4 +1,3 @@
-
 (() => {
 
     'use strict';
@@ -38,7 +37,8 @@
         'image/webp'
     ];
 
-    const maxSize = 5 * 1024 * 1024;
+    const maxSize = Number(photo.dataset.maxBytes) || 5 * 1024 * 1024;
+    const maxSide = 1600;
 
     let previewUrl = null;
 
@@ -75,12 +75,54 @@
         photoError.hidden = true;
     }
 
+    // Shrink large photos, phone cameras often go over the size limit
+    async function shrinkPhoto(file) {
+
+        if (!window.createImageBitmap) return file;
+
+        try {
+
+            const bitmap = await createImageBitmap(file);
+
+            const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+
+            if (scale === 1 && file.size <= maxSize) {
+
+                bitmap.close();
+
+                return file;
+            }
+
+            const canvas = document.createElement('canvas');
+
+            canvas.width = Math.round(bitmap.width * scale);
+
+            canvas.height = Math.round(bitmap.height * scale);
+
+            canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+            bitmap.close();
+
+            const blob = await new Promise((resolve) => {
+                canvas.toBlob(resolve, 'image/jpeg', 0.85);
+            });
+
+            return blob ? new File([blob], 'photo.jpg', { type: 'image/jpeg' }) : file;
+
+        } catch (error) {
+
+            return file;
+        }
+    }
+
     // Process selected image
-    function selectPhoto(file) {
+    async function selectPhoto(file) {
 
         clearError();
 
         if (!file) return;
+
+        file = await shrinkPhoto(file);
 
         // Validate file type
         if (!allowedTypes.includes(file.type)) {
