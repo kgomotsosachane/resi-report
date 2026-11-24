@@ -7,13 +7,11 @@ $user = requireLogin('../auth/login.php', ['resident']);
 $firstName = explode(' ', trim($user['name']))[0];
 $room = $user['room'] ?? 'Not assigned';
 
-/* ---------- Only approved residents may report ---------- */
 $approval = getResidentApproval((int) $user['id']);
-$unread   = countUnreadNotifications((int) $user['id']);
+$unread = countUnreadNotifications((int) $user['id']);
 
-/* ---------- Handle the form ---------- */
 $error = null;
-$old   = [];
+$old = [];
 
 if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -22,7 +20,11 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'csrf';
     } else {
 
-        $result = submitIssue($user, $_POST, $_FILES['photo'] ?? []);
+        $result = submitIssue(
+            $user,
+            $_POST,
+            $_FILES['photo'] ?? []
+        );
 
         if ($result['success']) {
             header('Location: issues.php?sent=1');
@@ -30,7 +32,7 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $error = $result['error'];
-        $old   = $_POST;
+        $old = $_POST;
     }
 }
 
@@ -130,6 +132,8 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             margin-top: var(--space-3);
             padding-top: var(--space-3);
             border-top: var(--border);
+            position: relative;
+            z-index: 2;
         }
 
         .photo-action-btn {
@@ -147,6 +151,7 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             font-size: var(--font-size-sm);
             font-weight: var(--font-weight-semibold);
             cursor: pointer;
+            touch-action: manipulation;
             transition: background var(--transition),
                 border-color var(--transition);
         }
@@ -171,6 +176,8 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             outline: 2px solid var(--color-focus);
             outline-offset: 3px;
         }
+
+        /* ---------- Preview ---------- */
 
         .photo-preview {
             display: flex;
@@ -339,7 +346,7 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         required>
                 </div>
 
-                <!-- Issue description -->
+                <!-- Description -->
                 <div class="field">
 
                     <label for="description">Describe the problem</label>
@@ -379,24 +386,35 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
                             <div class="photo-upload-info">
                                 <strong>Add a photo</strong>
-                                <p>Show us what's broken or needs attention.</p>
+                                
+                                <p>
+                                    Show us what's broken or needs attention.
+                                </p>
 
                                 <p class="photo-meta">
-                                    PNG, JPG or WEBP · Max 5 MB
+                                    JPG, PNG or WEBP · Max 5 MB
                                 </p>
                             </div>
                         </div>
 
                         <div class="photo-upload-actions">
-                            <button type="button" class="photo-action-btn" id="choosePhoto">
+
+                            <button type="button"
+                                class="photo-action-btn"
+                                id="choosePhoto">
+
                                 <i class="fa-solid fa-upload" aria-hidden="true"></i>
                                 Upload image
                             </button>
 
-                            <button type="button" class="photo-action-btn camera-btn" id="takePhoto">
+                            <button type="button" class="photo-action-btn camera-btn"
+                                id="takePhoto">
+
                                 <i class="fa-solid fa-camera" aria-hidden="true"></i>
                                 Camera
+
                             </button>
+
                         </div>
 
                     </div>
@@ -409,13 +427,11 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <!-- Gallery picker -->
                     <input type="file" id="photoGallery"
-                        accept="image/jpeg,image/png,image/webp"
+                        accept="image/*"
                         hidden>
 
-                    <!-- Actual file submitted to PHP -->
-                    <input type="file" id="photo" name="photo"
-                        accept="image/jpeg,image/png,image/webp"
-                        hidden>
+                    <!-- Actual form upload input -->
+                    <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" hidden>
 
                     <!-- Image preview -->
                     <div class="photo-preview" id="photoPreview" hidden>
@@ -423,9 +439,7 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                         <img id="photoImg" alt="Selected photo preview">
 
                         <div class="photo-info">
-
-                            <span class="photo-name"
-                                id="photoName"></span>
+                            <span class="photo-name" id="photoName"></span>
 
                             <button type="button" class="photo-remove" id="photoRemove">
                                 Remove photo
@@ -436,12 +450,18 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
 
                     <!-- Upload error -->
-                    <p class="photo-error" id="photoError" role="alert" hidden></p>
+                    <p class="photo-error" id="photoError"
+                        role="alert"
+                        aria-live="assertive"
+                        hidden>
+                    </p>
+
                 </div>
 
                 <!-- Urgency -->
                 <label class="check">
-                    <input type="checkbox" name="urgent" value="1" <?= !empty($old['urgent']) ? 'checked' : '' ?>>
+                    <input type="checkbox" name="urgent" value="1"
+                        <?= !empty($old['urgent']) ? 'checked' : '' ?>>
                     This is urgent (safety, power or water)
                 </label>
 
@@ -457,8 +477,7 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <!-- Bottom navigation -->
     <nav class="bottom-nav" aria-label="Main">
-
-        <a href="issues.php"> My issues </a>
+        <a href="issues.php">My issues</a>
 
         <a href="submit-issue.php" class="active" aria-current="page">
             Report
@@ -467,12 +486,14 @@ if ($approval === 'approved' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="alerts.php">
             Alerts
             <?php if (!empty($unread)): ?>
-                <span class="nav-badge"><?= (int) $unread ?></span>
+                <span class="nav-badge">
+                    <?= (int) $unread ?>
+                </span>
             <?php endif; ?>
         </a>
     </nav>
 
-    <script src="js/image-upload.js"></script>
+    <script src="../../js/image-upload.js" defer></script>
 </body>
 
 </html>
