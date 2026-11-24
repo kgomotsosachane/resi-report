@@ -28,9 +28,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         try {
             if ($action === 'assign') {
-                assignIssue($issueId, $residenceId, (string) ($_POST['assigned_to'] ?? ''));
-                header('Location: issue.php?id=' . $issueId . '&saved=1');
-                exit;
+                $caretakerId = max(0, (int) ($_POST['caretaker_id'] ?? 0));
+
+                if (assignIssueToCaretaker($issueId, $residenceId, $caretakerId, (int) $user['id'])) {
+                    header('Location: issue.php?id=' . $issueId . '&saved=1');
+                    exit;
+                }
+                $error = 'That caretaker could not be assigned. Check they are switched on under Caretakers.';
             }
 
             if ($action === 'status') {
@@ -38,7 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $issueId,
                     $residenceId,
                     (string) ($_POST['status'] ?? ''),
-                    trim((string) ($_POST['note'] ?? ''))
+                    trim((string) ($_POST['note'] ?? '')),
+                    (int) $user['id']
                 );
                 if ($ok) {
                     header('Location: issue.php?id=' . $issueId . '&saved=1');
@@ -46,14 +51,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 $error = 'Choose a valid status.';
             }
+
+            if (!in_array($action, ['assign', 'status'], true)) {
+                $error = 'Nothing was saved: the form was not recognised.';
+            }
         } catch (Throwable $e) {
             error_log('Issue update failed: ' . $e->getMessage());
-            $error = 'Could not save that change. Please try again.';
+            $error = 'Could not save that change.' . (APP_DEBUG ? ' ' . $e->getMessage() : ' Please try again.');
         }
     }
 }
 
 $statuses = ['open' => 'Open', 'assigned' => 'Assigned', 'in_progress' => 'In progress', 'resolved' => 'Resolved'];
+$history  = getIssueHistory($issueId);
+$caretakers = getCaretakers($residenceId, true);
+$currentId  = (int) ($issue['assigned_user_id'] ?? 0);
+
+// A caretaker who was switched off after getting this job still needs to show in the list
+$currentOff = null;
+if ($currentId > 0 && !in_array($currentId, array_column($caretakers, 'id'), true)) {
+    $currentOff = $issue['assigned_name'];
+}
+$typedName = ($currentId === 0 && !empty($issue['assigned_name'])) ? $issue['assigned_name'] : null;
 
 $counts  = dashIssueCounts($residenceId);
 $pending = dashPendingResidents($residenceId);
@@ -96,12 +115,19 @@ include '../../includes/dash-top.php';
 
             <p><strong>Reported by:</strong> <?= e($issue['full_name']) ?> (Room <?= e($issue['room']) ?>)</p>
             <p><strong>Email:</strong> <a href="mailto:<?= e($issue['email']) ?>" class="dlink"><?= e($issue['email']) ?></a></p>
-            <p><strong>Assigned to:</strong> <?= $issue['assigned_to'] ? e($issue['assigned_to']) : '<span class="unassigned">Unassigned</span>' ?></p>
+            <p><strong>Assigned to:</strong> <?= $issue['assigned_name'] ? e($issue['assigned_name']) : '<span class="unassigned">Unassigned</span>' ?></p>
             <?php if ($issue['staff_note']): ?>
                 <p><strong>Note to resident:</strong> <?= e($issue['staff_note']) ?></p>
             <?php endif; ?>
             <?php if ($issue['resolved_at']): ?>
                 <p><strong>Resolved:</strong> <?= e(timeAgo($issue['resolved_at'])) ?></p>
+            <?php endif; ?>
+            <?php if ($issue['status'] === 'resolved'): ?>
+                <p><strong>Resident:</strong>
+                    <?= !empty($issue['confirmed_at'])
+                        ? 'Confirmed it is fixed ' . e(timeAgo($issue['confirmed_at']))
+                        : 'Has not confirmed the fix yet' ?>
+                </p>
             <?php endif; ?>
 
             <h3>Description</h3>
@@ -120,20 +146,41 @@ include '../../includes/dash-top.php';
         <!-- Assign -->
         <section class="dcard dcard-pad">
             <h2>Assign</h2>
-            <form method="post" class="dform issue-form">
-                <?= csrfField() ?>
-                <input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
-                <input type="hidden" name="action" value="assign">
 
-                <div class="dfield">
-                    <label for="assigned_to">Who is fixing it?</label>
-                    <input type="text" id="assigned_to" name="assigned_to" maxlength="100"
-                        placeholder="e.g. Mr Dlamini" value="<?= e($issue['assigned_to'] ?? '') ?>">
-                    <small>Saving a name moves an open issue to Assigned.</small>
-                </div>
+            <?php if (!$caretakers && !$currentOff): ?>
+                <p>You have not added any caretakers yet. Create their logins first, then pick them here.</p>
+                <p><a href="caretakers.php" class="dbtn dbtn-block">Add a caretaker</a></p>
+            <?php else: ?>
+                <form method="post" class="dform issue-form">
+                    <?= csrfField() ?>
+                    <input type="hidden" name="issue_id" value="<?= (int) $issue['id'] ?>">
+                    <input type="hidden" name="action" value="assign">
 
-                <button type="submit" class="dbtn dbtn-block">Save assignment</button>
-            </form>
+                    <div class="dfield">
+                        <label for="caretaker_id">Who is fixing it?</label>
+                        <select id="caretaker_id" name="caretaker_id">
+                            <option value="0" <?= $currentId === 0 ? 'selected' : '' ?>>Unassigned</option>
+                            <?php if ($currentOff): ?>
+                                <option value="<?= $currentId ?>" selected><?= e($currentOff) ?> (switched off)</option>
+                            <?php endif; ?>
+                            <?php foreach ($caretakers as $c): ?>
+                                <option value="<?= $c['id'] ?>" <?= $currentId === $c['id'] ? 'selected' : '' ?>>
+                                    <?= e($c['name']) ?><?= $c['open_jobs'] > 0 ? ' (' . $c['open_jobs'] . ' open)' : '' ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <small>
+                            Choosing a caretaker moves an open issue to Assigned and tells them.
+                            <a href="caretakers.php" class="dlink">Manage caretakers</a>
+                        </small>
+                        <?php if ($typedName): ?>
+                            <small>Currently “<?= e($typedName) ?>”, a name typed in before caretakers existed. Pick a caretaker to replace it.</small>
+                        <?php endif; ?>
+                    </div>
+
+                    <button type="submit" class="dbtn dbtn-block">Save assignment</button>
+                </form>
+            <?php endif; ?>
         </section>
 
         <!-- Status -->
@@ -162,6 +209,28 @@ include '../../includes/dash-top.php';
 
                 <button type="submit" class="dbtn dbtn-block">Save update</button>
             </form>
+        </section>
+
+        <!-- History -->
+        <section class="dcard dcard-pad dash-section">
+            <h2>History</h2>
+            <ul class="dtimeline">
+                <?php if (!$history): ?>
+                    <li>
+                        <strong>Reported by <?= e($issue['full_name']) ?></strong>
+                        <small><?= e(timeAgo($issue['created_at'])) ?></small>
+                    </li>
+                    <?php else: foreach ($history as $h): ?>
+                        <li>
+                            <strong><?= e(describeIssueEvent($h)) ?></strong>
+                            <small>
+                                <?= e(timeAgo($h['created_at'])) ?>
+                                <?php if ($h['note'] && $h['kind'] !== 'assigned'): ?> &middot; <?= e($h['note']) ?><?php endif; ?>
+                            </small>
+                        </li>
+                <?php endforeach;
+                endif; ?>
+            </ul>
         </section>
     </div>
 
