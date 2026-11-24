@@ -41,7 +41,7 @@ $residences = fetchResidences();
     </header>
 
     <main class="auth-main">
-        <h1>Create your account</h1>
+        <h1>Create Account</h1>
         <p class="auth-sub">Create an account to report or track maintenance issues.</p>
 
         <div class="auth-card">
